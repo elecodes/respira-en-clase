@@ -6,8 +6,8 @@ const viewport = { width: 400, height: 900 };
 export default defineConfig({
   testDir: "tests/e2e",
   webServer: [
-    { command: "npm run build && npm run preview -- --port 4173", port: 4173, reuseExistingServer: true },
-    { command: "npm run build:trial && npx vite preview --outDir dist-trial --port 4174", port: 4174, reuseExistingServer: true },
+    { command: "npm run build && npm run preview -- --port 4173 --bypass-lock", port: 4173, reuseExistingServer: true },
+    { command: "npm run build:trial && npx vite preview --outDir dist-trial --port 4174 --bypass-lock", port: 4174, reuseExistingServer: true },
   ],
   projects: [
     { name: "full", testIgnore: /trial\.spec\.ts/, use: { launchOptions: chrome, baseURL: "http://localhost:4173", viewport } },
