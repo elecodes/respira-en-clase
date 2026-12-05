@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-trial
+playwright-report
+test-results
+.env
+.tmp
+site/

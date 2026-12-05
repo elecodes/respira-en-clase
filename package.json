@@ -1,0 +1,32 @@
+{
+  "name": "respira-en-clase",
+  "version": "0.1.0",
+  "description": "Respiraciones y mindfulness para niños en el aula (ES/EN)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:trial": "tsc --noEmit && vite build --mode trial --outDir dist-trial",
+    "preview": "vite preview",
+    "voice-script": "rolldown tools/voice-script.ts --format esm --platform node --file .tmp/voice-script.mjs && node .tmp/voice-script.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "audit": "npm audit --audit-level=high",
+    "site": "python3 tools/make-site.py"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "eslint": "^10.15.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.73.0",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  },
+  "private": true,
+  "type": "module"
+}

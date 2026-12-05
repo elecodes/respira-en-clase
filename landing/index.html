@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Respira en clase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:opsz,wght@9..144,500..700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root {
+  --bg:#f6faf2; --surface:#ffffff; --ink:#1f3a2f; --muted:#52695d; --line:#d9e4d6;
+  --accent:#3f6f4f; --accent-deep:#2c5039; --accent-ink:#ffffff; --sun:#f0b24a;
+  --butter:#fdf0c8; --sky:#d9ecf4; --blush:#f9dcd6; --mint:#dcefdc;
+  --font-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --font-body:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand:"Caveat", "Segoe Print", "Bradley Hand", cursive;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#121c17; --surface:#1a2a22; --ink:#eaf3ec; --muted:#a8bdb1; --line:#2c4237;
+  --accent:#7fc596; --accent-deep:#4f9468; --accent-ink:#10201a; --sun:#f0b24a;
+  --butter:#3a3320; --sky:#1c2f38; --blush:#3a2624; --mint:#1c3326; color-scheme:dark; } }
+:root[data-theme="dark"] {
+  --bg:#121c17; --surface:#1a2a22; --ink:#eaf3ec; --muted:#a8bdb1; --line:#2c4237;
+  --accent:#7fc596; --accent-deep:#4f9468; --accent-ink:#10201a; --sun:#f0b24a;
+  --butter:#3a3320; --sky:#1c2f38; --blush:#3a2624; --mint:#1c3326; color-scheme:dark; }
+*, *::before, *::after { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior:smooth; } }
+body { margin:0; background:var(--bg); color:var(--ink); font:400 1.1875rem/1.65 var(--font-body); }
+h1,h2,h3,h4 { font-family:var(--font-display); font-weight:600; line-height:1.15; margin:0; text-wrap:balance; letter-spacing:-.01em; }
+p { margin:0; }
+a { color:inherit; }
+:focus-visible { outline:3px solid var(--sun); outline-offset:3px; border-radius:6px; }
+.wrap { max-width:1080px; margin-inline:auto; padding-left:max(18px, env(safe-area-inset-left, 0px)); padding-right:max(18px, env(safe-area-inset-right, 0px)); }
+section { position:relative; padding-block:84px; }
+section[id] { scroll-margin-top:64px; }
+h2 { font-size:clamp(2rem, 5vw, 3rem); margin-bottom:16px; }
+.hand { font-family:var(--font-hand); font-weight:600; font-size:1.55rem; line-height:1.1; color:var(--accent); display:block; margin-bottom:6px; }
+.lead { color:var(--muted); font-size:1.2rem; max-width:62ch; }
+
+/* ondas entre secciones */
+.wash { background:var(--wash); }
+.wave::before { content:""; position:absolute; left:0; right:0; top:1px; height:38px; transform:translateY(-100%); background:var(--wash);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V24C140 2 290 2 430 20S740 42 900 20 1110 4 1200 18V40Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V24C140 2 290 2 430 20S740 42 900 20 1110 4 1200 18V40Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat; }
+.butter { --wash:var(--butter); } .sky { --wash:var(--sky); } .blush { --wash:var(--blush); } .mint { --wash:var(--mint); }
+
+/* cabecera y barra fija */
+header.top { padding-block:16px 6px; }
+.logo { display:block; width:150px; height:auto; }
+.bar { position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding-top:env(safe-area-inset-top, 0px); }
+.nav { display:flex; gap:4px 8px; font-weight:700; font-size:1.02rem; overflow-x:auto; white-space:nowrap; scrollbar-width:thin; padding-block:6px; }
+.nav a { text-decoration:none; padding:8px 14px; border-radius:999px; }
+.nav a:hover { background:var(--mint); }
+.nav a:last-child { margin-left:auto; border:2px solid var(--line); }
+
+/* botones */
+.btn { display:inline-block; font:700 1.1rem/1 var(--font-body); padding:17px 28px; border-radius:999px; text-decoration:none; border:2px solid var(--accent); transition:transform .12s; }
+.btn.primary { background:var(--accent); color:var(--accent-ink); box-shadow:0 4px 0 var(--accent-deep); }
+.btn.primary:hover { transform:translateY(2px); box-shadow:0 2px 0 var(--accent-deep); }
+.btn.ghost { background:transparent; color:var(--ink); border-color:var(--ink); }
+.btn.ghost:hover { background:var(--surface); }
+.btn[aria-disabled="true"] { opacity:.6; cursor:default; }
+.cta { display:flex; gap:14px; flex-wrap:wrap; margin-top:30px; }
+.soon { margin-top:14px; color:var(--muted); font-size:1rem; }
+
+/* hero */
+.hero { padding-block:40px 96px; }
+.hero .wrap { display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center; }
+h1 { font-size:clamp(2.6rem, 6vw, 4.4rem); margin-bottom:22px; }
+.stage { position:relative; justify-self:center; width:min(100%, 360px); }
+.shot { display:block; width:100%; height:auto; border-radius:34px; transform:rotate(2deg); box-shadow:0 22px 50px -22px rgba(31,58,47,.45); border:6px solid var(--surface); background:var(--surface); }
+.float { position:absolute; z-index:2; height:auto; filter:drop-shadow(0 8px 10px rgba(31,58,47,.18)); }
+.float.f1 { width:132px; left:-70px; top:46px; transform:rotate(-12deg); }
+.float.f2 { width:84px; right:-44px; top:250px; transform:rotate(9deg); }
+.float.f3 { width:150px; left:-78px; bottom:70px; transform:rotate(7deg); border-radius:22px; }
+
+/* semana */
+.days { list-style:none; margin:40px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:22px 18px; justify-content:center; }
+.day { width:176px; background:var(--surface); border-radius:30px 36px 28px 38px; padding:18px 14px 18px; text-align:center; transform:rotate(var(--r)); box-shadow:0 10px 24px -16px rgba(31,58,47,.5); }
+.day img { width:96px; height:96px; border-radius:50%; background:var(--bg); display:block; margin:0 auto 10px; }
+.day .d { font-family:var(--font-hand); font-weight:600; font-size:1.45rem; color:var(--accent); display:block; line-height:1; }
+.day .n { font-family:var(--font-display); font-weight:600; font-size:1.2rem; display:block; margin:4px 0 2px; line-height:1.15; }
+.day .t { color:var(--muted); font-size:.98rem; line-height:1.3; display:block; }
+.tipsh { margin:72px 0 6px; font-size:clamp(1.6rem, 4vw, 2.2rem); }
+.notes { list-style:none; margin:26px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:22px; }
+.note { background:var(--c); border-radius:6px 6px 26px 6px; padding:20px 20px 24px; transform:rotate(var(--r)); box-shadow:0 8px 18px -12px rgba(31,58,47,.5); font-size:1.08rem; line-height:1.5; }
+.note b { display:block; font-family:var(--font-display); font-size:1.18rem; line-height:1.2; margin-bottom:6px; }
+.note.butter { --c:var(--butter); } .note.sky { --c:var(--sky); } .note.blush { --c:var(--blush); } .note.mint { --c:var(--mint); }
+.band-butter .note.butter, .butter .note.butter { --c:var(--surface); }
+
+/* yoga y mindfulness */
+.two { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:36px; margin-top:44px; align-items:start; }
+.col h3 { font-size:clamp(1.55rem, 3.4vw, 2.1rem); margin-bottom:12px; }
+.col p + p { margin-top:14px; }
+.col details { margin-top:14px; }
+.col summary { cursor:pointer; font-weight:700; color:var(--accent); list-style:none; display:inline-block; padding:6px 0; }
+.col summary::-webkit-details-marker { display:none; }
+.col summary::after { content:" +"; }
+.col details[open] summary::after { content:" −"; }
+.col details > p { margin-top:12px; }
+blockquote { margin:6px 0 18px; padding:20px 24px; background:var(--surface); border-radius:28px 28px 28px 6px; font-family:var(--font-display); font-size:1.3rem; line-height:1.4; }
+blockquote cite { display:block; margin-top:10px; font:600 .95rem/1.4 var(--font-body); color:var(--muted); }
+.kids { margin-top:26px; background:var(--surface); border-radius:34px 28px 36px 26px; padding:24px 26px 26px; box-shadow:0 12px 26px -20px rgba(31,58,47,.55); }
+.kids h4 { font-size:1.35rem; margin-bottom:10px; }
+.kids .hand { font-size:1.4rem; }
+.chips { list-style:none; margin:50px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+.chips li { background:var(--surface); border-radius:999px; padding:9px 18px; font-weight:600; font-size:1.02rem; }
+.kind { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:20px; margin-top:44px; text-align:center; }
+.kind div { padding:22px 14px; border-radius:50% 46% 52% 48% / 56% 50% 50% 46%; background:var(--c); }
+.kind div:nth-child(1) { --c:var(--butter); } .kind div:nth-child(2) { --c:var(--blush); } .kind div:nth-child(3) { --c:var(--mint); }
+.sky .kind div:nth-child(1) { --c:var(--surface); } .sky .kind div:nth-child(3) { --c:var(--surface); }
+.kind strong { display:block; font-family:var(--font-display); font-size:1.25rem; }
+.kind span { color:var(--muted); font-size:1rem; line-height:1.35; display:block; margin-top:4px; }
+
+/* dibujos */
+h3.about-app { font-family:var(--font-display); font-size:1.5rem; margin:1.6em 0 .3em; }
+.gallery { display:flex; flex-wrap:wrap; gap:26px; justify-content:center; margin-top:36px; align-items:flex-end; }
+.gallery figure { margin:0; background:var(--surface); padding:12px 12px 8px; border-radius:14px; transform:rotate(var(--r)); box-shadow:0 12px 22px -16px rgba(31,58,47,.6); width:210px; text-align:center; }
+.gallery img { width:100%; height:190px; object-fit:contain; display:block; }
+.gallery figcaption { font-family:var(--font-hand); font-weight:600; font-size:1.4rem; margin-top:6px; color:var(--accent); }
+
+/* en el aula */
+.how { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:34px 52px; margin-top:38px; }
+.how h3 { font-size:1.5rem; margin-bottom:8px; display:inline; background:linear-gradient(transparent 62%, color-mix(in srgb, var(--sun) 55%, transparent) 62%); }
+.how p { margin-top:10px; color:var(--muted); }
+
+/* pack */
+.compare { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:30px; margin-top:40px; align-items:stretch; }
+.plan { background:var(--surface); border-radius:36px 30px 38px 28px; padding:32px 30px 34px; display:flex; flex-direction:column; align-items:flex-start; }
+.plan.free { border:3px dashed var(--accent); background:transparent; }
+.plan.full { background:var(--surface); box-shadow:0 18px 36px -24px rgba(31,58,47,.6); border:3px solid var(--sun); }
+.plan h3 { font-size:1.7rem; }
+.plan .big { font-family:var(--font-display); font-size:5rem; line-height:1; margin:14px 0 4px; color:var(--accent); font-weight:600; }
+.plan ul { list-style:none; padding:0; margin:18px 0 26px; display:grid; gap:9px; }
+.plan li { padding-left:28px; position:relative; }
+.plan li::before { content:"✓"; position:absolute; left:0; color:var(--accent); font-weight:700; }
+.plan li.no { color:var(--muted); } .plan li.no::before { content:"–"; color:var(--muted); }
+.plan .btn { margin-top:auto; }
+
+/* sobre mí */
+.about .wrap { display:grid; grid-template-columns:300px 1fr; gap:48px; align-items:center; }
+.about img { width:100%; height:auto; max-width:300px; justify-self:center; background:var(--blush); border-radius:46% 54% 50% 50% / 52% 46% 54% 48%; padding:18px; }
+.about p + p { margin-top:14px; }
+.about .lead { color:var(--ink); }
+
+/* preguntas */
+.faq { display:grid; gap:12px; margin-top:30px; max-width:820px; }
+.faq details { background:var(--surface); border-radius:22px; padding:6px 24px; }
+.faq summary { cursor:pointer; font-weight:700; padding:14px 0; font-size:1.12rem; list-style:none; display:flex; justify-content:space-between; gap:12px; }
+.faq summary::-webkit-details-marker { display:none; }
+.faq summary::after { content:"+"; color:var(--accent); font-size:1.4rem; line-height:1; }
+.faq details[open] summary::after { content:"−"; }
+.faq details p { padding-bottom:16px; color:var(--muted); }
+
+.final { text-align:center; padding-block:96px 100px; }
+.final .lead { margin-inline:auto; }
+.final .cta { justify-content:center; }
+footer { padding-block:34px 40px; color:var(--muted); font-size:.98rem; }
+footer .wrap { display:flex; flex-wrap:wrap; gap:8px 28px; justify-content:space-between; }
+.totop { position:fixed; right:max(16px, env(safe-area-inset-right, 0px)); bottom:max(16px, env(safe-area-inset-bottom, 0px)); width:50px; height:50px; border-radius:50%; background:var(--accent); color:var(--accent-ink); display:flex; align-items:center; justify-content:center; font:700 1.4rem/1 var(--font-body); text-decoration:none; box-shadow:0 4px 0 var(--accent-deep); z-index:30; }
+.totop[hidden] { display:none; }
+
+@media (max-width: 900px) {
+  section { padding-block:64px; }
+  .hero .wrap, .two, .compare, .about .wrap { grid-template-columns:1fr; }
+  .how { grid-template-columns:1fr; }
+  .stage { margin-top:10px; }
+  .float.f1 { left:-24px; } .float.f3 { left:-24px; }
+  .about .wrap { gap:24px; }
+}
+@media (max-width: 560px) {
+  .kind { grid-template-columns:1fr; }
+  .day { width:calc(50% - 10px); }
+  .float.f1 { width:96px; } .float.f3 { width:110px; }
+  .float.f2 { right:-10px; width:62px; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition:none; } }
+</style>
+</head>
+<body>
+<header class="top" id="top"><div class="wrap"><img class="logo" src="img/logo.webp" width="902" height="455" alt="Logotipo de Respira en clase: tres niños sentados, pensamientos, palabras y acciones amables"></div></header>
+<nav class="bar" aria-label="Secciones"><div class="wrap nav"><a href="#semana">La semana</a><a href="#yoga">Yoga y mindfulness</a><a href="#pack">Pack completo</a><a href="#sobre-mi">Sobre mí</a><a href="#faq">Preguntas</a><a href="en/" lang="en" hreflang="en">English</a></div></nav>
+<main>
+<section class="hero"><div class="wrap"><div>
+  <span class="hand">De lunes a viernes</span>
+  <h1>Cinco minutos de yoga y mindfulness para empezar cada día</h1>
+  <p class="lead">Una actividad guiada por día, de lunes a viernes, con voz en español e inglés. Se abre en la tableta o en la pizarra digital, sin registro y sin conexión una vez cargada.</p>
+  <div class="cta"><a class="btn primary" id="trialBtn" href="#">Probar gratis</a><a class="btn ghost" href="#pack">Ver el pack completo</a></div>
+  <p class="soon" id="trialNote" hidden>La versión de prueba se abrirá muy pronto.</p>
+</div>
+<div class="stage"><img class="float f1" src="img/starfish.webp" alt="" width="132" height="122"><img class="float f2" src="img/balloonred.webp" alt="" width="78" height="138"><img class="shot" src="img/semana.webp" width="804" height="2030" alt="Pantalla de inicio de la app en el móvil: el logotipo, la actividad de hoy con un botón para empezar y la semana en tarjetas de colores."></div>
+</div></section>
+<section class="butter wash wave" id="semana"><div class="wrap"><span class="hand">La semana gratuita</span><h2>Una actividad para cada día</h2><p class="lead">La versión gratuita trae cinco actividades completas, una por día. Cada una tiene su guía de voz, su dibujo y su ritmo propio.</p><ol class="days">
+<li class="day" style="--r:-2deg"><img src="img/th/star.webp" alt="" width="96" height="96"><span class="d">Lunes</span><span class="n">Estrella</span><span class="t">Postura con respiración</span></li>
+<li class="day" style="--r:1.5deg"><img src="img/th/i_nube.webp" alt="" width="96" height="96"><span class="d">Martes</span><span class="n">La nube</span><span class="t">Relajación</span></li>
+<li class="day" style="--r:-1deg"><img src="img/th/i_piedra.webp" alt="" width="96" height="96"><span class="d">Miércoles</span><span class="n">Amigo de las preocupaciones</span><span class="t">Calma guiada</span></li>
+<li class="day" style="--r:2deg"><img src="img/th/seed.webp" alt="" width="96" height="96"><span class="d">Jueves</span><span class="n">De semilla a árbol</span><span class="t">Cuento de movimiento</span></li>
+<li class="day" style="--r:-1.5deg"><img src="img/th/dancer.webp" alt="" width="96" height="96"><span class="d">Viernes</span><span class="n">Yogui dice</span><span class="t">Juego de posturas</span></li>
+</ol><h3 class="tipsh">Sugerencias para usar la semana</h3><ul class="notes">
+<li class="note butter" style="--r:-1.5deg"><b>Una al día, de 5 a 10 minutos.</b>Si hace falta, o si apetece, se pueden alargar: por ejemplo, con un diálogo en asamblea.</li>
+<li class="note sky" style="--r:1deg"><b>El orden es solo una manera de combinarlas.</b>Llévalas al aula según lo que necesiten los niños y las niñas o el currículo; no hace falta hacerlas todas ni en orden.</li>
+<li class="note blush" style="--r:-0.8deg"><b>Lo que más ayuda es la rutina.</b>Unos pocos minutos cada día, mejor si es a una hora parecida.</li>
+<li class="note mint" style="--r:1.6deg"><b>No hace falta formación.</b>Ni en yoga ni en mindfulness: déjate guiar por la voz, o lee la actividad antes de empezar.</li>
+<li class="note butter" style="--r:-1deg"><b>El viernes cierra la semana.</b>«Yogui dice» termina con una última ronda tranquila, opcional: estrella, árbol y una piedrita en el bolsillo.</li>
+</ul></div></section>
+<section class="sky wash wave" id="yoga"><div class="wrap"><span class="hand">Yoga y mindfulness</span><h2>Plantar semillas para la felicidad</h2><p class="lead">Unos pocos minutos al día pueden afectar a la evolución de hoy y de los días que vendrán: una rutina, tan importante en el ritmo de los niños y niñas, que se riega y se nutre poco a poco y crece a lo largo de la vida. Estas actividades son como vitaminas, creadas con mucho amor. Quien educa o acompaña no necesita formación específica en yoga ni en mindfulness.</p><div class="two">
+<div class="col"><span class="hand">Yoga</span><h3>Literalmente, yoga significa unión</h3><p>Tal como yo he entendido con el tiempo, el yoga para niños y niñas es plantar semillas para la felicidad. Si plantamos semillas de amor y paz, cultivaremos un estilo de vida saludable y feliz. La felicidad se siente en el corazón y en la mente, y se obtiene cuando hacemos cosas que resultan estimulantes y, a la vez, relajantes.</p><details><summary>Seguir leyendo</summary><p>Practicar yoga con niños incluye juegos, canciones, manualidades, asanas, historias, relajación… La mejor manera de introducirlo es crear un ambiente en el que se sientan cómodos, con curiosidad y abiertos.</p><p>Aquí encontrarás juegos, prácticas de respiración y meditación para calmar y aquietar la mente. Mediante la respiración, los niños calman su sistema nervioso; cuando está en calma, tenemos un sentido de control sobre nuestro cuerpo y nuestra mente, y nos sentimos motivados a ser nuestra mejor versión. Con la meditación se sienten felices porque el ruido mental se calma, y aprendemos una de las mejores lecciones: la felicidad viene desde dentro de nosotros mismos.</p></details><div class="kids"><span class="hand">Para contárselo a los niños y niñas</span><h4>¿Qué es el yoga para niños y niñas?</h4><p>Los niños experimentan posturas con su cuerpo de muchas maneras divertidas, y cada postura es una oportunidad para expresar y desarrollar la imaginación: por ejemplo, imitando árboles, perros, cobras, leones y muchos más. A los niños les encanta jugar, y aprenden jugando.</p><details><summary>Seguir leyendo</summary><p>A través de historias les invitamos a imaginar: si fueran un barco, ¿qué tipo de barco serían?, ¿hacia dónde navegarían?</p><p>Los juegos son esenciales en su desarrollo porque les ayudan a aprender comportamientos prosociales como la cooperación y la empatía, y a sentirse conectados con los demás del grupo, con un sentido de pertenencia.</p></details></div></div>
+<div class="col"><span class="hand">Mindfulness</span><h3>Atención plena</h3><blockquote>«Mindfulness es prestar atención de una manera en particular, con intención, en el momento presente y sin juzgar.»<cite>Jon Kabat-Zinn, Reducción del estrés basada en la atención plena (MBSR)</cite></blockquote><p>La atención plena es darse cuenta de lo que sucede en el momento presente: lo que pasa dentro (pensamientos, sentimientos, sensaciones físicas) y también fuera (interacciones y entorno), con una actitud abierta y de curiosidad.</p><details><summary>Seguir leyendo</summary><p>No necesitas llegar a un lugar especial de calma, ni dejar la mente en blanco: es simplemente una mirada honesta, abierta y amable a lo que estás experimentando en este mismo momento.</p><p>Puede ayudar a entender emociones, sentimientos y sensaciones del cuerpo. Prestar atención al momento presente ayuda a nuestra mente, que no para, a reducir la velocidad y a desarrollar la autoconsciencia. Así se puede poner nombre a las emociones, entender que van y vienen, encontrar estrategias para regularlas y desarrollar empatía hacia los demás.</p></details><div class="kids"><span class="hand">Para contárselo a los niños y niñas</span><h4>Darse cuenta de lo que sucede aquí y ahora</h4><p>La atención plena es darse cuenta de lo que sucede aquí y ahora.</p><details><summary>Seguir leyendo</summary><h4 style="margin-top:14px">¿Cómo funciona?</h4><p>Tu cerebro crece y cambia dependiendo de cómo lo uses. Cuando un pensamiento llega a tu mente, las neuronas se conectan a través de impulsos por tu cerebro, que crece y se fortalece en lugares específicos según los pensamientos que tengas.</p><p>Tienes la oportunidad de cambiar la ruta, el circuito creado, para estar más en calma, en paz y con concentración, simplemente prestando atención y redirigiendo tus pensamientos.</p></details></div></div>
+</div>
+<ul class="chips" aria-label="Beneficios"><li>Autoconocimiento</li><li>Autorregulación</li><li>Disminuye el estrés y la ansiedad</li><li>Fuerza y flexibilidad</li><li>Actitudes saludables hacia el propio cuerpo</li><li>Autoestima</li><li>Consciencia social y habilidades relacionales</li></ul>
+<div class="kind" aria-label="Los tres valores del material"><div><strong>Pensamientos amables</strong><span>Qué nos decimos por dentro</span></div><div><strong>Palabras amables</strong><span>Cómo hablamos con los demás</span></div><div><strong>Actos amables</strong><span>Lo que hacemos cada día</span></div></div></div></section>
+<section class="blush wash wave" id="dibujos"><div class="wrap"><span class="hand">Dibujos de la app</span><h2>Cada actividad tiene su ilustración</h2><div class="gallery">
+<figure style="--r:-2.5deg"><img src="img/treehouse.webp" width="520" height="520" alt="Una niña tumbada sobre cojines en una casa del árbol"><figcaption>Mi casa del árbol</figcaption></figure>
+<figure style="--r:1.5deg"><img src="img/starfish.webp" width="420" height="387" alt="Una estrella de mar sonriente con los ojos cerrados"><figcaption>La estrella de mar</figcaption></figure>
+<figure style="--r:-1deg"><img src="img/balloonred.webp" width="300" height="530" alt="Un globo rojo con su cuerda"><figcaption>El globo rojo</figcaption></figure>
+<figure style="--r:2.5deg"><img src="img/girl.webp" width="330" height="397" alt="Una niña sentada con las manos juntas y los ojos cerrados"><figcaption>Respirar en calma</figcaption></figure>
+<figure style="--r:-2.5deg"><img src="img/tesoro.webp" width="720" height="720" alt="Una rana pequeña mira a otra rana naranja, más grande, que señala el camino"><figcaption>El Tesoro</figcaption></figure>
+</div></div></section>
+<section id="como"><div class="wrap"><span class="hand">En el aula</span><h2>Pensada para un grupo de niños y niñas</h2><div class="how"><div><h3>Pulsar y empezar</h3><p>Abre la actividad del día y dale al play. La voz guía los pasos y la pantalla muestra qué hacer.</p></div><div><h3>Tu ritmo</h3><p>Ajusta la velocidad de la voz, elige voz de la app o la de tu dispositivo, y monta la semana a tu manera.</p></div><div><h3>Dos idiomas</h3><p>Todo en español y en inglés, con voz propia en cada idioma. Sirve también para clases bilingües.</p></div><div><h3>Sin datos de nadie</h3><p>Sin anuncios, sin cuentas y sin seguimiento. Lo que marcas se queda en tu propio dispositivo.</p></div></div></div></section>
+<section class="mint wash wave" id="pack"><div class="wrap"><span class="hand">Dos versiones</span><h2>De la prueba al pack completo</h2><p class="lead">Empieza con la semana gratuita. Si te encaja, el pack completo amplía el repertorio.</p><div class="compare">
+<div class="plan free"><h3>Prueba gratuita</h3><div class="big">5</div><p>actividades, una por día</p><ul><li>Voz en español e inglés</li><li>Planificador de la semana</li><li>Funciona sin conexión</li><li class=no>El resto de actividades, bloqueadas</li></ul><a class="btn ghost" id="trialBtn2" href="#">Probar gratis</a></div>
+<div class="plan full"><h3>Pack completo</h3><div class="big">41</div><p>actividades de respiración, relajación, movimiento, cuentos y juegos</p><ul><li>Todo lo de la prueba</li><li>36 actividades más, con voz en los dos idiomas</li><li>Diario de gratitud y semáforo de emociones</li><li>Novedades de contenido</li></ul><a class="btn primary" id="buyBtn" href="#">Quiero el pack completo</a><p class="soon" id="buyNote" hidden>El pack completo estará disponible muy pronto.</p></div>
+</div></div></section>
+<section class="about" id="sobre-mi"><div class="wrap"><img src="img/girl.webp" width="330" height="397" alt=""><div><span class="hand">Sobre mí</span><h2>Cómo nacieron estas actividades</h2><p class="lead">Soy educadora infantil, Guía Montessori y tengo formación en yoga y mindfulness para niños. Como parte de mi trabajo como educadora, incorporé estas prácticas al día a día del aula.</p><p class="lead">Hace unos años, a partir de mi formación y de mi experiencia como educadora, creé estas actividades para hacerlas en clase. Las puse en práctica en los colegios donde trabajaba y también en mis propios grupos de yoga y mindfulness. Los cuentos, los juegos y los ejercicios de respiración nos ayudaban a hablar de lo que sentíamos y de cómo nos tratábamos, de una forma cercana y adaptada a su edad.</p><p class="lead">Me gusta crear momentos en los que los niños y niñas puedan parar un rato, darse cuenta de cómo están y, si les apetece, compartirlo con el grupo. A veces eso empieza con algo tan sencillo como respirar juntos o escuchar lo que le ha pasado a un compañero.</p><p class="lead">Quería que estas actividades siguieran usándose más allá de mis clases. Por eso las estoy reuniendo en Respira en clase. Espero que lleguen a más niños y niñas y que otros profes, educadores y familias puedan disfrutarlas con ellos en el cole, en casa o en sus propios grupos.</p><h3 class="about-app">Sobre la app</h3><p class="lead"><em>Actividades de yoga y mindfulness para cada día de clase.</em></p><p class="lead">Un día podéis hacer un ejercicio de respiración. Otro, probar una postura de yoga, escuchar un cuento o hacer un juego de atención.</p><p class="lead">Cada propuesta os invita a dedicar un rato en clase para prestar atención a cómo se siente el cuerpo, reconocer vuestras emociones y practicar la amabilidad con quienes tenéis cerca.</p><p class="lead">Cada semana encontrarás una actividad distinta para cada día, lista para compartir con tu grupo.</p></div></div></section>
+<section class="sky wash wave" id="faq"><div class="wrap"><span class="hand">Dudas</span><h2>Lo que suelen preguntar las familias y los centros</h2><div class="faq"><details><summary>¿Necesita internet?</summary><p>Solo para cargarla la primera vez. Después se puede usar sin conexión.</p></details><details><summary>¿Recoge datos de los niños?</summary><p>No pide registro ni recoge datos personales. Las marcas de lo hecho y el diario se guardan solo en el dispositivo.</p></details><details><summary>¿En qué dispositivos funciona?</summary><p>En el navegador de móvil, tableta u ordenador, y se puede instalar como aplicación desde el navegador.</p></details><details><summary>¿Es accesible?</summary><p>Se ha revisado con herramientas automáticas de accesibilidad en modo claro y oscuro. Las pruebas con lectores de pantalla en aulas reales están por hacer.</p></details><details><summary>¿Es terapia?</summary><p>No. Son actividades de calma y movimiento para el aula, no sustituyen la atención de profesionales de la salud.</p></details></div></div></section>
+<section class="final blush wash wave"><div class="wrap"><h2>Empieza el lunes con una actividad</h2><p class="lead">Prueba la semana gratuita con tu grupo y cuéntanos qué tal fue.</p><div class="cta"><a class="btn primary" id="trialBtn3" href="#">Probar gratis</a></div><p class="soon" id="contactLine" hidden>Escríbenos a <span id="mailText"></span></p></div></section>
+</main>
+<footer><div class="wrap"><span>Respira en clase. Todos los derechos reservados.</span><span>Basada en el material «Yoga y Mindfulness mini in the Classroom».</span></div><a class="totop" id="totop" href="#top" hidden aria-label="Volver arriba"><span aria-hidden="true">↑</span></a></footer>
+<script>
+/* La prueba vive en la carpeta app/ del mismo sitio (ver tools/make-site.py): por eso la ruta es relativa.
+   Si prefieres alojarla en otra dirección, pon aquí una URL https completa. Vacío = el botón muestra "muy pronto". */
+var TRIAL_URL = document.documentElement.lang === "en" ? "../app/" : "app/";
+var BUY_URL = "";
+var CONTACT_EMAIL = "";
+
+function safe(u) {
+  if (!u) return "";
+  try {
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) return new URL(u, location.href).href; /* ruta relativa dentro del mismo sitio */
+    var x = new URL(u); return x.protocol === "https:" ? x.href : "";
+  } catch (e) { return ""; }
+}
+function wire(ids, url, noteId) {
+  var ok = safe(url), rel = ok && !/^[a-z][a-z0-9+.-]*:/i.test(url);
+  ids.forEach(function (id) {
+    var a = document.getElementById(id); if (!a) return;
+    if (ok) {
+      a.href = ok; if (!rel) { a.target = "_blank"; a.rel = "noopener"; }
+      else a.addEventListener("click", function () { try { localStorage.setItem("respira-lang", document.documentElement.lang === "en" ? "en" : "es"); } catch (e) {} }); /* la app se abre en el idioma de la landing */
+    }
+    else { a.setAttribute("aria-disabled", "true"); a.removeAttribute("href"); a.setAttribute("role", "link"); a.addEventListener("click", function (e) { e.preventDefault(); }); }
+  });
+  var n = document.getElementById(noteId); if (n) n.hidden = !!ok;
+}
+wire(["trialBtn", "trialBtn2", "trialBtn3"], TRIAL_URL, "trialNote");
+wire(["buyBtn"], BUY_URL, "buyNote");
+(function () { var b = document.getElementById("totop"); function t() { b.hidden = window.scrollY < 700; } window.addEventListener("scroll", t, { passive: true }); t(); })();
+if (CONTACT_EMAIL) { document.getElementById("mailText").textContent = CONTACT_EMAIL; document.getElementById("contactLine").hidden = false; }
+</script>
+</body>
+</html>

@@ -1,0 +1,650 @@
+{
+ "es": {
+  "title": "Respira en clase",
+  "desc": "",
+  "nav": [
+   "La semana",
+   "Yoga y mindfulness",
+   "Sobre mí",
+   "Pack completo",
+   "Preguntas",
+   "English"
+  ],
+  "logo_alt": "Logotipo de Respira en clase: tres niños sentados, pensamientos, palabras y acciones amables",
+  "hero": {
+   "eyebrow": "Para docentes de infantil y primaria",
+   "h1": "Cinco minutos de yoga y mindfulness para empezar cada día",
+   "lead": "Una actividad guiada por día, de lunes a viernes, con voz en español e inglés. Se abre en la tableta o en la pizarra digital, sin registro y sin conexión una vez cargada.",
+   "cta1": "Probar gratis",
+   "cta2": "Ver el pack completo",
+   "soon": "La versión de prueba se abrirá muy pronto.",
+   "shot_alt": "Pantalla de inicio de la app en el móvil: el logotipo, la actividad de hoy con un botón para empezar y la semana en tarjetas de colores."
+  },
+  "week": {
+   "eyebrow": "La semana de prueba",
+   "h2": "Una actividad para cada día",
+   "lead": "La versión gratuita trae cinco actividades completas, una por día. Cada una tiene su guía de voz, su dibujo y su ritmo propio.",
+   "days": [
+    [
+     "Lunes",
+     "Estrella",
+     "Postura con respiración"
+    ],
+    [
+     "Martes",
+     "La nube",
+     "Relajación"
+    ],
+    [
+     "Miércoles",
+     "Amigo de las preocupaciones",
+     "Calma guiada"
+    ],
+    [
+     "Jueves",
+     "De semilla a árbol",
+     "Cuento de movimiento"
+    ],
+    [
+     "Viernes",
+     "Yogui dice",
+     "Juego de posturas"
+    ]
+   ],
+   "tipsh": "Sugerencias para usar la semana",
+   "tips": [
+    [
+     "Una al día, de 5 a 10 minutos.",
+     "Si hace falta, o si apetece, se pueden alargar: por ejemplo, con un diálogo en asamblea."
+    ],
+    [
+     "El orden es solo una manera de combinarlas.",
+     "Llévalas al aula según lo que necesiten los niños y las niñas o el currículo; no hace falta hacerlas todas ni en orden."
+    ],
+    [
+     "Lo que más ayuda es la rutina.",
+     "Unos pocos minutos cada día, mejor si es a una hora parecida."
+    ],
+    [
+     "No hace falta formación.",
+     "Ni en yoga ni en mindfulness: déjate guiar por la voz, o lee la actividad antes de empezar."
+    ],
+    [
+     "El viernes cierra la semana.",
+     "«Yogui dice» termina con una última ronda tranquila, opcional: estrella, árbol y una piedrita en el bolsillo."
+    ]
+   ]
+  },
+  "yoga": {
+   "eyebrow": "Yoga y mindfulness para niños y niñas",
+   "h2": "Plantar semillas para la felicidad",
+   "lead": "Unos pocos minutos al día pueden afectar a la evolución de hoy y de los días que vendrán: una rutina, tan importante en el ritmo de los niños y niñas, que se riega y se nutre poco a poco y crece a lo largo de la vida. Estas actividades son como vitaminas, creadas con mucho amor. Quien educa o acompaña no necesita formación específica en yoga ni en mindfulness.",
+   "cards": [
+    {
+     "tag": "Yoga · para quien educa o acompaña",
+     "h3": "Literalmente, yoga significa unión",
+     "ctx": "",
+     "quote": "",
+     "cite": "",
+     "h4": "",
+     "ps": [
+      "Tal como yo he entendido con el tiempo, el yoga para niños y niñas es plantar semillas para la felicidad. Si plantamos semillas de amor y paz, cultivaremos un estilo de vida saludable y feliz. La felicidad se siente en el corazón y en la mente, y se obtiene cuando hacemos cosas que resultan estimulantes y, a la vez, relajantes.",
+      "Practicar yoga con niños incluye juegos, canciones, manualidades, asanas, historias, relajación… La mejor manera de introducirlo es crear un ambiente en el que se sientan cómodos, con curiosidad y abiertos.",
+      "Aquí encontrarás juegos, prácticas de respiración y meditación para calmar y aquietar la mente. Mediante la respiración, los niños calman su sistema nervioso; cuando está en calma, tenemos un sentido de control sobre nuestro cuerpo y nuestra mente, y nos sentimos motivados a ser nuestra mejor versión. Con la meditación se sienten felices porque el ruido mental se calma, y aprendemos una de las mejores lecciones: la felicidad viene desde dentro de nosotros mismos."
+     ]
+    },
+    {
+     "tag": "Yoga · cómo explicárselo a ellos",
+     "h3": "¿Qué es el yoga para niños y niñas?",
+     "ctx": "Una manera sencilla de explicárselo a los niños y niñas.",
+     "quote": "",
+     "cite": "",
+     "h4": "",
+     "ps": [
+      "Los niños experimentan posturas con su cuerpo de muchas maneras divertidas, y cada postura es una oportunidad para expresar y desarrollar la imaginación: por ejemplo, imitando árboles, perros, cobras, leones y muchos más. A los niños les encanta jugar, y aprenden jugando.",
+      "A través de historias les invitamos a imaginar: si fueran un barco, ¿qué tipo de barco serían?, ¿hacia dónde navegarían?",
+      "Los juegos son esenciales en su desarrollo porque les ayudan a aprender comportamientos prosociales como la cooperación y la empatía, y a sentirse conectados con los demás del grupo, con un sentido de pertenencia."
+     ]
+    },
+    {
+     "tag": "Mindfulness · para quien educa o acompaña",
+     "h3": "Atención plena",
+     "ctx": "",
+     "quote": "«Mindfulness es prestar atención de una manera en particular, con intención, en el momento presente y sin juzgar.»",
+     "cite": "Jon Kabat-Zinn, Reducción del estrés basada en la atención plena (MBSR)",
+     "h4": "",
+     "ps": [
+      "La atención plena es darse cuenta de lo que sucede en el momento presente: lo que pasa dentro (pensamientos, sentimientos, sensaciones físicas) y también fuera (interacciones y entorno), con una actitud abierta y de curiosidad.",
+      "No necesitas llegar a un lugar especial de calma, ni dejar la mente en blanco: es simplemente una mirada honesta, abierta y amable a lo que estás experimentando en este mismo momento.",
+      "Puede ayudar a entender emociones, sentimientos y sensaciones del cuerpo. Prestar atención al momento presente ayuda a nuestra mente, que no para, a reducir la velocidad y a desarrollar la autoconsciencia. Así se puede poner nombre a las emociones, entender que van y vienen, encontrar estrategias para regularlas y desarrollar empatía hacia los demás."
+     ]
+    },
+    {
+     "tag": "Mindfulness · cómo explicárselo a ellos",
+     "h3": "Darse cuenta de lo que sucede aquí y ahora",
+     "ctx": "Una manera sencilla de explicárselo a los niños y niñas.",
+     "quote": "",
+     "cite": "",
+     "h4": "¿Cómo funciona?",
+     "ps": [
+      "La atención plena es darse cuenta de lo que sucede aquí y ahora.",
+      "Tu cerebro crece y cambia dependiendo de cómo lo uses. Cuando un pensamiento llega a tu mente, las neuronas se conectan a través de impulsos por tu cerebro, que crece y se fortalece en lugares específicos según los pensamientos que tengas.",
+      "Tienes la oportunidad de cambiar la ruta, el circuito creado, para estar más en calma, en paz y con concentración, simplemente prestando atención y redirigiendo tus pensamientos."
+     ]
+    }
+   ],
+   "chips": [
+    "Autoconocimiento",
+    "Autorregulación",
+    "Disminuye el estrés y la ansiedad",
+    "Fuerza y flexibilidad",
+    "Actitudes saludables hacia el propio cuerpo",
+    "Autoestima",
+    "Consciencia social y habilidades relacionales"
+   ],
+   "chips_label": "Beneficios",
+   "kind_label": "Los tres valores del material",
+   "kind": [
+    [
+     "Pensamientos amables",
+     "Qué nos decimos por dentro"
+    ],
+    [
+     "Palabras amables",
+     "Cómo hablamos con los demás"
+    ],
+    [
+     "Actos amables",
+     "Lo que hacemos cada día"
+    ]
+   ]
+  },
+  "gallery": {
+   "eyebrow": "Dibujos de la app",
+   "h2": "Cada actividad tiene su ilustración",
+   "figs": [
+    [
+     "treehouse.webp",
+     "Una niña tumbada sobre cojines en una casa del árbol",
+     "Mi casa del árbol",
+     "520",
+     "520"
+    ],
+    [
+     "starfish.webp",
+     "Una estrella de mar sonriente con los ojos cerrados",
+     "La estrella de mar",
+     "420",
+     "387"
+    ],
+    [
+     "balloonred.webp",
+     "Un globo rojo con su cuerda",
+     "El globo rojo",
+     "300",
+     "530"
+    ],
+    [
+     "girl.webp",
+     "Una niña sentada con las manos juntas y los ojos cerrados",
+     "Respirar en calma",
+     "330",
+     "397"
+    ],
+    [
+     "tesoro.webp",
+     "Una rana pequeña mira a otra rana naranja, más grande, que señala el camino",
+     "El Tesoro",
+     "720",
+     "720"
+    ]
+   ]
+  },
+  "how": {
+   "eyebrow": "En el aula",
+   "h2": "Pensada para un grupo de niños y niñas",
+   "items": [
+    [
+     "Pulsar y empezar",
+     "Abre la actividad del día y dale al play. La voz guía los pasos y la pantalla muestra qué hacer."
+    ],
+    [
+     "Tu ritmo",
+     "Ajusta la velocidad de la voz, elige voz de la app o la de tu dispositivo, y monta la semana a tu manera."
+    ],
+    [
+     "Dos idiomas",
+     "Todo en español y en inglés, con voz propia en cada idioma. Sirve también para clases bilingües."
+    ],
+    [
+     "Sin datos de nadie",
+     "Sin anuncios, sin cuentas y sin seguimiento. Lo que marcas se queda en tu propio dispositivo."
+    ]
+   ]
+  },
+  "pack": {
+   "eyebrow": "Dos versiones",
+   "h2": "De la prueba al pack completo",
+   "lead": "Empieza con la semana gratuita. Si te encaja, el pack completo amplía el repertorio.",
+   "plans": [
+    {
+     "h3": "Prueba gratuita",
+     "big": "5",
+     "sub": "actividades, una por día",
+     "li": [
+      "Voz en español e inglés",
+      "Planificador de la semana",
+      "Funciona sin conexión",
+      "El resto de actividades, bloqueadas"
+     ],
+     "no": [
+      false,
+      false,
+      false,
+      true
+     ],
+     "btn": "Probar gratis"
+    },
+    {
+     "h3": "Pack completo",
+     "big": "41",
+     "sub": "actividades de respiración, relajación, movimiento, cuentos y juegos",
+     "li": [
+      "Todo lo de la prueba",
+      "36 actividades más, con voz en los dos idiomas",
+      "Diario de gratitud y semáforo de emociones",
+      "Novedades de contenido"
+     ],
+     "no": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "btn": "Quiero el pack completo"
+    }
+   ],
+   "soon": "El pack completo estará disponible muy pronto."
+  },
+  "about": {
+   "eyebrow": "Sobre mí",
+   "h2": "Cómo nacieron estas actividades",
+   "ps": [
+    "Soy educadora infantil, Guía Montessori y tengo formación en yoga y mindfulness para niños. Como parte de mi trabajo como educadora, incorporé estas prácticas al día a día del aula.",
+    "Hace unos años, a partir de mi formación y de mi experiencia como educadora, creé estas actividades para hacerlas en clase. Las puse en práctica en los colegios donde trabajaba y también en mis propios grupos de yoga y mindfulness. Los cuentos, los juegos y los ejercicios de respiración nos ayudaban a hablar de lo que sentíamos y de cómo nos tratábamos, de una forma cercana y adaptada a su edad.",
+    "Me gusta crear momentos en los que los niños y niñas puedan parar un rato, darse cuenta de cómo están y, si les apetece, compartirlo con el grupo. A veces eso empieza con algo tan sencillo como respirar juntos o escuchar lo que le ha pasado a un compañero.",
+    "Quería que estas actividades siguieran usándose más allá de mis clases. Por eso las estoy reuniendo en Respira en clase. Espero que lleguen a más niños y niñas y que otros profes, educadores y familias puedan disfrutarlas con ellos en el cole, en casa o en sus propios grupos."
+   ],
+   "app": {
+    "h3": "Sobre la app",
+    "lead": "Actividades de yoga y mindfulness para cada día de clase.",
+    "ps": [
+     "Un día podéis hacer un ejercicio de respiración. Otro, probar una postura de yoga, escuchar un cuento o hacer un juego de atención.",
+     "Cada propuesta os invita a dedicar un rato en clase para prestar atención a cómo se siente el cuerpo, reconocer vuestras emociones y practicar la amabilidad con quienes tenéis cerca.",
+     "Cada semana encontrarás una actividad distinta para cada día, lista para compartir con tu grupo."
+    ]
+   }
+  },
+  "faq": {
+   "eyebrow": "Preguntas frecuentes",
+   "h2": "Lo que suelen preguntar las familias y los centros",
+   "items": [
+    [
+     "¿Necesita internet?",
+     "Solo para cargarla la primera vez. Después se puede usar sin conexión."
+    ],
+    [
+     "¿Recoge datos de los niños?",
+     "No pide registro ni recoge datos personales. Las marcas de lo hecho y el diario se guardan solo en el dispositivo."
+    ],
+    [
+     "¿En qué dispositivos funciona?",
+     "En el navegador de móvil, tableta u ordenador, y se puede instalar como aplicación desde el navegador."
+    ],
+    [
+     "¿Es accesible?",
+     "Se ha revisado con herramientas automáticas de accesibilidad en modo claro y oscuro. Las pruebas con lectores de pantalla en aulas reales están por hacer."
+    ],
+    [
+     "¿Es terapia?",
+     "No. Son actividades de calma y movimiento para el aula, no sustituyen la atención de profesionales de la salud."
+    ]
+   ]
+  },
+  "final": {
+   "h2": "Empieza el lunes con una actividad",
+   "lead": "Prueba la semana gratuita con tu grupo y cuéntanos qué tal fue.",
+   "btn": "Probar gratis",
+   "contact": "Escríbenos a {mail}"
+  },
+  "footer": [
+   "Respira en clase. Todos los derechos reservados.",
+   "Basada en el material «Yoga y Mindfulness mini in the Classroom»."
+  ],
+  "totop": "Volver arriba"
+ },
+ "en": {
+  "title": "Respira en clase",
+  "desc": "Five minutes of yoga and mindfulness for children, guided by voice, Monday to Friday, in English and Spanish.",
+  "nav": [
+   "The week",
+   "Yoga and mindfulness",
+   "About me",
+   "Full pack",
+   "Questions",
+   "Español"
+  ],
+  "logo_alt": "Respira en clase logo: three children sitting, with kind thoughts, words and actions",
+  "hero": {
+   "eyebrow": "For infant and primary teachers",
+   "h1": "Five minutes of yoga and mindfulness to start every day",
+   "lead": "One guided activity a day, Monday to Friday, with voice in English and Spanish. It opens on a tablet or a digital whiteboard, with no sign-up, and works offline once loaded.",
+   "cta1": "Try it free",
+   "cta2": "See the full pack",
+   "soon": "The free trial will open very soon.",
+   "shot_alt": "The app's home screen on a phone: the logo, today's activity with a start button, and the week as coloured cards."
+  },
+  "week": {
+   "eyebrow": "The free week",
+   "h2": "One activity for every day",
+   "lead": "The free version includes five complete activities, one per day. Each has its voice guide, its drawing and its own rhythm.",
+   "days": [
+    [
+     "Monday",
+     "Star",
+     "Posture with breathing"
+    ],
+    [
+     "Tuesday",
+     "The Cloud",
+     "Relaxation"
+    ],
+    [
+     "Wednesday",
+     "Worry Friend",
+     "Guided calm"
+    ],
+    [
+     "Thursday",
+     "From seed to tree",
+     "Movement story"
+    ],
+    [
+     "Friday",
+     "Yogui says",
+     "Posture game"
+    ]
+   ],
+   "tipsh": "Ideas for using the week",
+   "tips": [
+    [
+     "One a day, 5 to 10 minutes.",
+     "If needed, or if you feel like it, you can make them longer: for example, with a conversation in circle time."
+    ],
+    [
+     "The order is just one way to combine them.",
+     "Bring them to the classroom according to what the children need or the curriculum; you don't have to do them all or in order."
+    ],
+    [
+     "Routine helps most.",
+     "A few minutes every day, ideally at a similar time."
+    ],
+    [
+     "No training needed.",
+     "Neither in yoga nor in mindfulness: let the voice guide you, or read the activity before you start."
+    ],
+    [
+     "Friday closes the week.",
+     "«Yogui says» ends with an optional, quiet last round: a star, a tree and a little pebble in your pocket."
+    ]
+   ]
+  },
+  "yoga": {
+   "eyebrow": "Yoga and mindfulness for children",
+   "h2": "Planting the seeds for happiness",
+   "lead": "Taking just a few minutes a day we can impact positively the development of today and the days to come: a habit, so important in children's rhythms, that we water and nourish step by step so it can grow and flourish in life. These activities are like vitamins, created with loads of love. Whoever teaches or accompanies the children does not need specific training in yoga or mindfulness.",
+   "cards": [
+    {
+     "tag": "Yoga · for those who teach or accompany",
+     "h3": "Literally, yoga means union",
+     "ctx": "",
+     "quote": "",
+     "cite": "",
+     "h4": "",
+     "ps": [
+      "As far as I have understood over time, yoga for children is planting the seeds for happiness. If we plant seeds of love and peace, we will harvest a healthy and happy lifestyle. Happiness is felt in our hearts and minds, and it is obtained when we do things that feel both energetically stimulating and relaxing.",
+      "Practising yoga with children includes games, songs, crafts, asanas, stories, relaxation… The best way to introduce yoga to children is by creating an environment where they feel comfortable, curious and open.",
+      "Here you will find games, breathing practices and meditation to calm and quiet the mind. Through the breath children calm their nervous system. When our nervous systems are calm, we have a sense of control over our bodies and minds, and we feel motivated to be our best selves. With meditation kids feel happy because the chatter in the mind calms down, and we learn one of the best lessons of all: happiness comes from within."
+     ]
+    },
+    {
+     "tag": "Yoga · how to explain it to children",
+     "h3": "What is yoga for children?",
+     "ctx": "A simple way to explain it to children.",
+     "quote": "",
+     "cite": "",
+     "h4": "",
+     "ps": [
+      "Children get to experience positioning their bodies in so many fun ways, and each position can offer an opportunity to express and develop imagination: imitating trees, dogs, cobras, lions, and many more. Children love to play games and they learn by playing games.",
+      "Through stories we invite children to imagine: if they were a boat, what kind of boat would they be? Where would they sail to?",
+      "Games are essential in the development of children because they help them learn pro-social behaviours such as cooperation and empathy, and feel connected to the others in the group, with a sense of belonging."
+     ]
+    },
+    {
+     "tag": "Mindfulness · for those who teach or accompany",
+     "h3": "What is mindfulness?",
+     "ctx": "",
+     "quote": "“Mindfulness is paying attention in a particular way; on purpose, in the present moment, and non-judgmentally.”",
+     "cite": "Jon Kabat-Zinn, Mindfulness-Based Stress Reduction (MBSR)",
+     "h4": "",
+     "ps": [
+      "Mindfulness is noticing what is happening in the present moment: paying attention to what's going on inside (thoughts, feelings, physical sensations) and also outside (interactions and surroundings) with an open attitude and curiosity.",
+      "You do not need to reach a special place of calm and it's not about making your mind blank; it's just an honest, open and kind look at what you're experiencing in this very moment.",
+      "Practising mindfulness can help understand emotions, feelings and sensations in the body. By bringing attention to the present moment, it helps our non-stop mind to slow down and makes it possible to develop self-awareness. So emotions can be labelled, we can understand that they come and go, find strategies to regulate them and develop empathy towards others."
+     ]
+    },
+    {
+     "tag": "Mindfulness · how to explain it to children",
+     "h3": "Noticing what is happening right here, right now",
+     "ctx": "A simple way to explain it to children.",
+     "quote": "",
+     "cite": "",
+     "h4": "How does mindfulness work?",
+     "ps": [
+      "Mindfulness is noticing what is happening right here, right now.",
+      "Your brain grows and changes depending on how you use it. When a thought comes to your mind, neurons connect through impulses across your brain. As neurons connect, your brain grows and gets stronger in specific places depending on the thoughts you have.",
+      "You have the opportunity to change the route, the circuitry created, in order to be more calm, peaceful and focused just by paying attention and redirecting your thoughts."
+     ]
+    }
+   ],
+   "chips": [
+    "Self-awareness",
+    "Self-regulation",
+    "Decreases stress and anxiety",
+    "Strength and flexibility",
+    "Healthy attitudes toward one's body",
+    "Self-esteem",
+    "Social awareness and relationship skills"
+   ],
+   "chips_label": "Benefits",
+   "kind_label": "The three values of the material",
+   "kind": [
+    [
+     "Kind thoughts",
+     "What we tell ourselves inside"
+    ],
+    [
+     "Kind words",
+     "How we talk to others"
+    ],
+    [
+     "Kind actions",
+     "What we do every day"
+    ]
+   ]
+  },
+  "gallery": {
+   "eyebrow": "Drawings from the app",
+   "h2": "Every activity has its own illustration",
+   "figs": [
+    [
+     "treehouse.webp",
+     "A girl lying on cushions in a treehouse",
+     "My treehouse",
+     "520",
+     "520"
+    ],
+    [
+     "starfish.webp",
+     "A smiling starfish with its eyes closed",
+     "The starfish",
+     "420",
+     "387"
+    ],
+    [
+     "balloonred.webp",
+     "A red balloon with its string",
+     "The red balloon",
+     "300",
+     "530"
+    ],
+    [
+     "girl.webp",
+     "A girl sitting with her hands together and her eyes closed",
+     "Breathing calmly",
+     "330",
+     "397"
+    ],
+    [
+     "tesoro.webp",
+     "A small frog looks up at a bigger orange frog pointing the way",
+     "The Treasure",
+     "720",
+     "720"
+    ]
+   ]
+  },
+  "how": {
+   "eyebrow": "In the classroom",
+   "h2": "Made for a group of children",
+   "items": [
+    [
+     "Press and start",
+     "Open today's activity and press play. The voice guides the steps and the screen shows what to do."
+    ],
+    [
+     "Your pace",
+     "Adjust the speed of the voice, choose the app's voice or your device's, and build the week your way."
+    ],
+    [
+     "Two languages",
+     "Everything in English and Spanish, with a voice in each language. It also works for bilingual classes."
+    ],
+    [
+     "Nobody's data",
+     "No ads, no accounts and no tracking. What you tick stays on your own device."
+    ]
+   ]
+  },
+  "pack": {
+   "eyebrow": "Two versions",
+   "h2": "From the trial to the full pack",
+   "lead": "Start with the free week. If it suits you, the full pack widens the repertoire.",
+   "plans": [
+    {
+     "h3": "Free trial",
+     "big": "5",
+     "sub": "activities, one per day",
+     "li": [
+      "Voice in English and Spanish",
+      "Weekly planner",
+      "Works offline",
+      "The other activities are locked"
+     ],
+     "no": [
+      false,
+      false,
+      false,
+      true
+     ],
+     "btn": "Try it free"
+    },
+    {
+     "h3": "Full pack",
+     "big": "41",
+     "sub": "activities for breathing, relaxation, movement, stories and games",
+     "li": [
+      "Everything in the trial",
+      "36 more activities, with voice in both languages",
+      "Gratitude journal and emotions traffic light",
+      "Content updates"
+     ],
+     "no": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "btn": "I want the full pack"
+    }
+   ],
+   "soon": "The full pack will be available very soon."
+  },
+  "about": {
+   "eyebrow": "About me",
+   "h2": "How these activities came to be",
+   "ps": [
+    "I am an early childhood educator and a Montessori guide, with training in yoga and mindfulness for children. As part of my work as an educator, I brought these practices into the everyday life of the classroom.",
+    "A few years ago, drawing on my training and my experience as an educator, I created these activities to do in class. I put them into practice in the schools where I worked and also in my own yoga and mindfulness groups. The stories, games and breathing exercises helped us talk about how we felt and how we treated each other, in a warm way that suited their age.",
+    "I like to create moments where children can pause for a while, notice how they are and, if they feel like it, share it with the group. Sometimes that starts with something as simple as breathing together or listening to what happened to a classmate.",
+    "I wanted these activities to keep being used beyond my own classes. That is why I am gathering them in Respira en clase. I hope they reach more children, and that other teachers, educators and families can enjoy them together at school, at home or in their own groups."
+   ],
+   "app": {
+    "h3": "About the app",
+    "lead": "Yoga and mindfulness activities for every school day.",
+    "ps": [
+     "One day you can do a breathing exercise. Another, try a yoga pose, listen to a story or play an attention game.",
+     "Each activity invites you to set aside a little time in class to notice how the body feels, recognise your emotions and practise kindness with the people around you.",
+     "Every week you will find a different activity for each day, ready to share with your group."
+    ]
+   }
+  },
+  "faq": {
+   "eyebrow": "Frequently asked questions",
+   "h2": "What families and schools usually ask",
+   "items": [
+    [
+     "Does it need the internet?",
+     "Only to load it the first time. After that it can be used offline."
+    ],
+    [
+     "Does it collect children's data?",
+     "It asks for no sign-up and collects no personal data. What you tick and the journal are saved only on the device."
+    ],
+    [
+     "Which devices does it work on?",
+     "In the browser on a phone, tablet or computer, and it can be installed as an app from the browser."
+    ],
+    [
+     "Is it accessible?",
+     "It has been checked with automatic accessibility tools in light and dark mode. Testing with screen readers in real classrooms is still to be done."
+    ],
+    [
+     "Is it therapy?",
+     "No. These are calm and movement activities for the classroom; they do not replace the care of health professionals."
+    ]
+   ]
+  },
+  "final": {
+   "h2": "Start Monday with one activity",
+   "lead": "Try the free week with your group and tell us how it went.",
+   "btn": "Try it free",
+   "contact": "Write to us at {mail}"
+  },
+  "footer": [
+   "Respira en clase. All rights reserved.",
+   "Based on the material “Yoga y Mindfulness mini in the Classroom”."
+  ],
+  "totop": "Back to top"
+ }
+}
