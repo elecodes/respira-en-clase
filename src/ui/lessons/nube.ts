@@ -13,6 +13,7 @@ export function createNubeScreen(ctx: ScreenContext): Screen {
   const sceneBox = el("div", { class: "scene", role: "img" });
   const svgEl = parseSvg(TUE_SVG.replace("%%KID%%", kidMarkup("rest")));
   sceneBox.append(svgEl);
+  const bg = svgEl.querySelector<SVGImageElement>("#tBg")!;
   const cloud = svgEl.querySelector<SVGGElement>("#tCloud")!, kid = svgEl.querySelector<SVGGElement>("#tKid")!;
   const dots = el("div", { class: "dots" });
   for (let i = 0; i < 12; i++) dots.append(el("span", { class: "dot" }));
@@ -24,8 +25,10 @@ export function createNubeScreen(ctx: ScreenContext): Screen {
   function frame(i: number): void {
     const [x, y, s, op, on] = NUBE_FRAMES[i]!;
     cloud.style.transform = `translate(${x}px,${y}px) scale(${s})`; cloud.style.opacity = String(op);
+    // El paisaje es lo que el niño imagina: aparece con los ojos cerrados (pasos 2–11) y se va al abrirlos.
+    bg.style.opacity = i >= 1 && i <= 10 ? "1" : "0";
     const k = on ? 0.64 : 0.9;
-    const kx = on ? x - 50 * k : 55, ky = on ? y - 24 * s - 96 * k : 178 - 96 * k;
+    const kx = on ? x - 50 * k : 55, ky = on ? y - 30 * s - 96 * k : 178 - 96 * k;
     kid.style.transform = `translate(${kx}px,${ky}px) scale(${k})`;
   }
   function paint(): void {
