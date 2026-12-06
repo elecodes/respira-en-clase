@@ -13,6 +13,7 @@ export function createNubeScreen(ctx: ScreenContext): Screen {
   const sceneBox = el("div", { class: "scene", role: "img" });
   const svgEl = parseSvg(TUE_SVG);
   sceneBox.append(svgEl);
+  const sit = svgEl.querySelector<SVGImageElement>("#tSit")!;
   const bg = svgEl.querySelector<SVGImageElement>("#tBg")!;
   const cloud = svgEl.querySelector<SVGGElement>("#tCloud")!, cloudKid = svgEl.querySelector<SVGImageElement>("#tCloudKid")!;
   const dots = el("div", { class: "dots" });
@@ -25,6 +26,7 @@ export function createNubeScreen(ctx: ScreenContext): Screen {
   /** Habitación (pasos 1, 10–12) → paisaje imaginado con la nube sola (2–4) → nube con el niño (5–8) → vuelta a la habitación. */
   function frame(i: number): void {
     const [x, y, s] = NUBE_FRAMES[i]!;
+    sit.style.opacity = i >= 10 ? "1" : "0"; // al despertar, el niño se sienta en la esterilla
     const imagining = i >= 1 && i <= 7;
     bg.style.opacity = imagining ? "1" : "0";
     cloud.style.transform = `translate(${x}px,${y}px) scale(${s})`;
