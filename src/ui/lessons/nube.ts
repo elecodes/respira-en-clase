@@ -23,11 +23,11 @@ export function createNubeScreen(ctx: ScreenContext): Screen {
   const sh = createShell(ctx, [sceneBox, dots, said, el("div", { class: "actions" }, btn)]);
 
   const texts = () => sh.m.lessons.nube;
-  /** El paisaje se va construyendo con lo que imagina: habitación → césped y cielo despejado (2–4) → cielo con nubes mientras flota (5–6) → paisaje completo con arcoíris (7–9) → habitación; al despertar, sentado. */
+  /** El paisaje se va construyendo con lo que imagina: habitación → césped y cielo despejado (2–4) → cielo con nubes mientras flota (5–6) → paisaje completo con arcoíris (7–9) → habitación (tumbado, moviéndose despacio); solo en el último paso, sentado. */
   function frame(i: number): void {
     const [x, y, s] = NUBE_FRAMES[i]!;
     const on = (a: number, b: number): string => (i >= a && i <= b ? "1" : "0");
-    sit.style.opacity = on(10, 11);
+    sit.style.opacity = on(11, 11);
     grass.style.opacity = on(1, 3);
     sky.style.opacity = on(4, 5);
     view.style.opacity = on(6, 8);
