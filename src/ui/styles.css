@@ -326,5 +326,28 @@ details.docnote > summary, details.voice-help > summary { font-size:1rem; paddin
 details.docnote[open] > *:not(summary), details.voice-help[open] > *:not(summary) { margin-block:10px; }
 .voice { padding:18px 20px; gap:14px; border-radius:24px; }
 @media (max-width:480px) { .card { border-radius:26px; } .card .sub { text-align:left; } }
-.card p:not(.sub):not(.said):not(.note):not(.otherlang):not(.pempty) { font-size:1.0625rem; line-height:1.6; }
-.card h3 { font-size:1.15rem; margin-top:14px; }
+.card > p:not(.sub):not(.said):not(.note):not(.otherlang):not(.pempty) { font-size:1.0625rem; line-height:1.6; }
+.card h3 { font-size:1.15rem; margin-top:14px; } .card .plan-days h3, .card .pday-head { margin-top:0; }
+
+/* Jerarquía de texto v5: títulos con carácter, texto de lectura y apoyos más claros (pedido de Ele, 6 dic) */
+.hero { gap:20px; padding:20px 22px; }
+.hero-text { gap:6px; }
+.hero-kicker { font-size:.95rem; line-height:1.3; font-weight:700; letter-spacing:.01em; color:color-mix(in srgb, var(--ink) 78%, transparent); }
+.hero-title { font-size:clamp(1.65rem, 6vw, 2.1rem); line-height:1.12; }
+.hero-theme { font-size:.9rem; line-height:1.2; font-weight:700; padding:3px 12px; border-radius:999px; background:color-mix(in srgb, var(--surface) 75%, transparent); }
+.plan-top h2, .plan-view h2 { font-size:clamp(1.7rem, 5.5vw, 2.2rem); }
+.plan-top > p, .plan-top .sub { font-size:1.0625rem; line-height:1.5; }
+.plan-count { font-size:1.2rem; }
+.trial-banner { border:0; border-left:6px solid var(--accent); border-radius:6px 22px 22px 6px; background:color-mix(in srgb, var(--accent) 9%, var(--surface)); padding:18px 22px; display:flex; flex-direction:column; gap:8px; }
+.trial-banner strong { font-family:var(--font-display); font-size:1.3rem; line-height:1.2; color:var(--ink); }
+.trial-banner p { margin:0; font-size:1.0625rem; line-height:1.65; color:color-mix(in srgb, var(--ink) 85%, var(--surface)); text-wrap:pretty; max-width:44rem; }
+.trial-banner p + p, .trial-banner .note { font-size:1rem; color:var(--muted); }
+.card.locked { text-align:center; }
+.card.locked h2 { font-size:clamp(1.8rem, 6vw, 2.3rem); }
+.card.locked .sub { font-size:1.2rem; color:var(--ink); }
+.card.locked .note { font-weight:700; font-size:1.0625rem; color:var(--ink); margin:6px auto 0; }
+.card.locked ul { list-style:none; padding:0; margin:4px auto 6px; display:grid; gap:10px; text-align:left; max-width:26rem; }
+.card.locked li { margin:0; padding:12px 16px 12px 48px; position:relative; border-radius:16px; background:color-mix(in srgb, var(--accent) 8%, var(--surface)); font-size:1.0625rem; line-height:1.45; }
+.card.locked li::before { content:"✓"; position:absolute; left:16px; top:50%; transform:translateY(-50%); width:22px; height:22px; border-radius:50%; background:var(--accent); color:var(--surface); font-size:.8rem; font-weight:800; display:grid; place-items:center; }
+.card.locked .actions p.note { font-weight:600; color:var(--muted); background:color-mix(in srgb, var(--bg) 70%, var(--surface)); border-radius:999px; padding:10px 20px; margin:0; font-size:1rem; }
+.card.locked > .pbtn:first-child { align-self:flex-start; text-align:left; }
