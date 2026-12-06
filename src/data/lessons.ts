@@ -13,7 +13,10 @@ export const NUBE_FRAMES: readonly NubeFrame[] = [
 ];
 
 /** Postura del niño en cada paso de la semilla. */
-export const SEMILLA_POSES = ["childgirl", "ragdoll", "sprout", "treeA", "treegirl", "treeboy2", "treeboy2_l", "child"] as const;
+export const SEMILLA_POSES = ["childgirl", "ragdoll", "sprout", "treeboy2", "treeA", "treegirl", "treegirl", "child"] as const;
+/** Posturas que cambian de lado mientras dura el paso (el árbol: primero una pierna y luego la otra). */
+export const SEMILLA_SWAP: Readonly<Record<string, string>> = { treeboy2: "treeboy2_l" };
+export const SEMILLA_SWAP_MS = 3500;
 /** Etapa del árbol: viento (wind) y hojas que caen (fall) por paso; la fase de planta sale de `semillaStage`. */
 export const SEMILLA_WIND: readonly boolean[] = [false, false, false, false, false, true, false, false];
 export const SEMILLA_FALL: readonly boolean[] = [false, false, false, false, false, false, true, false];

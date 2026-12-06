@@ -1,4 +1,4 @@
-import { SEMILLA_POSES, SEMILLA_STEP_SECS } from "../../data/lessons";
+import { SEMILLA_POSES, SEMILLA_STEP_SECS, SEMILLA_SWAP, SEMILLA_SWAP_MS } from "../../data/lessons";
 import { fmt } from "../../data/i18n";
 import { advanceLesson, dotState, gotoLesson, newLesson, semillaStage, toggleLesson, waitAfter, type LessonState } from "../../domain/lesson";
 import type { Screen, ScreenContext } from "../activities";
@@ -13,6 +13,7 @@ export function createSemillaScreen(ctx: ScreenContext): Screen {
   let state: LessonState = newLesson();
   let timer: ReturnType<typeof setTimeout> | 0 = 0;
   let shownPose = "";
+  let swapTimer: ReturnType<typeof setInterval> | 0 = 0;
 
   const sceneBox = el("div", { class: "scene", role: "img" });
   const svgEl = parseSvg(THU_SVG);
@@ -78,5 +79,5 @@ export function createSemillaScreen(ctx: ScreenContext): Screen {
   prev.addEventListener("click", () => go(state.i - 1));
   next.addEventListener("click", () => go(state.i + 1));
   paint();
-  return { el: sh.el, relabel(m, lang) { sh.relabelShell(m, lang); paint(); }, destroy: stop };
+  return { el: sh.el, relabel(m, lang) { sh.relabelShell(m, lang); paint(); }, destroy() { stop(); if (swapTimer) clearInterval(swapTimer); swapTimer = 0; } };
 }

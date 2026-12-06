@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { NUBE_FRAMES, NUBE_PAUSE_SECS, SEMILLA_POSES, YOGUI_COLORS, YOGUI_POSES, YOGUI_VARIANTS } from "../../src/data/lessons";
+import { NUBE_FRAMES, NUBE_PAUSE_SECS, SEMILLA_POSES, SEMILLA_SWAP, YOGUI_COLORS, YOGUI_POSES, YOGUI_VARIANTS } from "../../src/data/lessons";
 import { es } from "../../src/data/i18n/es";
 import { en } from "../../src/data/i18n/en";
 import { advanceLesson, dotState, gotoLesson, newLesson, semillaStage, toggleLesson, waitAfter } from "../../src/domain/lesson";
@@ -21,7 +21,7 @@ describe("datos de las lecciones", () => {
       for (let i = 1; i <= 4; i++) expect(existsSync(`public/audio/${l}/yogui_cierre_0${i}.mp3`), `cierre ${i}`).toBe(true);
     }
   });
-  it("cada postura tiene imagen", () => { for (const p of [...YOGUI_POSES, ...SEMILLA_POSES, ...Object.values(YOGUI_VARIANTS).flat(), "rest", "pocket"]) expect(existsSync(`public/img/${p}.webp`), p).toBe(true); });
+  it("cada postura tiene imagen", () => { for (const p of [...YOGUI_POSES, ...SEMILLA_POSES, ...Object.values(YOGUI_VARIANTS).flat(), ...Object.values(SEMILLA_SWAP), "rest", "pocket"]) expect(existsSync(`public/img/${p}.webp`), p).toBe(true); });
 });
 
 describe("reproductor de lecciones", () => {
