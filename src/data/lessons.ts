@@ -13,11 +13,16 @@ export const NUBE_FRAMES: readonly NubeFrame[] = [
 ];
 
 /** Postura del niño en cada paso de la semilla. */
-export const SEMILLA_POSES = ["child", "ragdoll", "sprout", "treeA", "tree_armsup", "tree", "tree", "child"] as const;
+export const SEMILLA_POSES = ["childgirl", "ragdoll", "sprout", "treeA", "treegirl", "treeboy2", "treeboy2_l", "child"] as const;
 /** Etapa del árbol: viento (wind) y hojas que caen (fall) por paso; la fase de planta sale de `semillaStage`. */
 export const SEMILLA_WIND: readonly boolean[] = [false, false, false, false, false, true, false, false];
 export const SEMILLA_FALL: readonly boolean[] = [false, false, false, false, false, false, true, false];
 
 export const YOGUI_POSES = ["mountain", "star", "tree", "child", "cat", "cow", "dog", "ragdoll", "warrior", "dancer", "boat", "bridge"] as const;
 export type YoguiPose = (typeof YOGUI_POSES)[number];
+/** Dibujos alternativos de una misma postura (otro niño, otra pierna): en cada turno sale uno al azar para que se vean los tres. */
+export const YOGUI_VARIANTS: Partial<Record<YoguiPose, readonly string[]>> = {
+  tree: ["tree", "treegirl", "treeboy2", "treeboy2_l"],
+  child: ["child", "childgirl"],
+};
 export const YOGUI_COLORS: readonly string[] = ["#2D7DB3", "#E39B1E", "#59B36F", "#E8647C", "#8E6FD1", "#D5533B", "#3FA7D6", "#C9771A", "#4A5BC7", "#E8647C", "#1F7A74", "#8E6FD1"];

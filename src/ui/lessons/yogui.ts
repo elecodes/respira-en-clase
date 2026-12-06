@@ -1,4 +1,4 @@
-import { YOGUI_COLORS, YOGUI_POSES } from "../../data/lessons";
+import { YOGUI_COLORS, YOGUI_POSES, YOGUI_VARIANTS } from "../../data/lessons";
 import { nextPose, saysThis, shortPose } from "../../domain/yogui";
 import type { Screen, ScreenContext } from "../activities";
 import { el, kidImage, svg } from "../dom";
@@ -8,7 +8,7 @@ const poseSvg = (name: string): SVGSVGElement => { const s = svg("svg", { viewBo
 
 /** Viernes: «Yogui dice». Modo 1: el docente pulsa y sale una postura; modo 2: los niños eligen. */
 export function createYoguiScreen(ctx: ScreenContext): Screen {
-  let mode: 1 | 2 = 1, trap = false, cur = -1, says = true, last = -1, streak = 0, rit = -1;
+  let mode: 1 | 2 = 1, trap = false, cur = -1, says = true, last = -1, streak = 0, rit = -1, variant = "";
   let timer: ReturnType<typeof setTimeout> | 0 = 0;
 
   const m1 = el("button", { type: "button" }), m2 = el("button", { type: "button" });
@@ -61,12 +61,14 @@ export function createYoguiScreen(ctx: ScreenContext): Screen {
       card.style.setProperty("--pc", YOGUI_COLORS[cur]!);
       card.classList.toggle("nosays", !says);
       said.textContent = says ? L.friSays : "✋ " + L.friNoSays; pose.textContent = names[cur] ?? ""; tip.textContent = "";
-      kidBox.replaceChildren(poseSvg(YOGUI_POSES[cur]!));
+      kidBox.replaceChildren(poseSvg(variant || YOGUI_POSES[cur]!));
     }
     sh.title.textContent = L.friTitle; sh.sub.textContent = L.friSub; sh.note.textContent = L.friNote;
   }
   function say(i: number, withPrefix: boolean): void {
-    ctx.audio.unlock(); cur = i; says = withPrefix; paint();
+    ctx.audio.unlock(); cur = i; says = withPrefix;
+    const alt = YOGUI_VARIANTS[YOGUI_POSES[i]!]; variant = alt ? alt[Math.floor(Math.random() * alt.length)]! : "";
+    paint();
     const L = sh.m.days, text = sh.m.lessons.yogui[i] ?? "";
     const poseSpeech = () => ctx.audio.narrate(`yogui_${YOGUI_POSES[i]}`, text, sh.speech(), () => undefined);
     if (timer) clearTimeout(timer);
