@@ -25,6 +25,7 @@ export const YOGUI_VARIANTS: Partial<Record<YoguiPose, readonly string[]>> = {
   tree: ["tree", "treegirl", "treeboy2", "treeboy2_l"],
   child: ["child", "childgirl"],
   star: ["star", "stargirl"],
+  warrior: ["warrior", "warriorboy2"],
   dog: ["dog", "doggirl"],
   cat: ["cat", "catboy2"],
 };
