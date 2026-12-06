@@ -44,7 +44,7 @@ export function createNubeScreen(ctx: ScreenContext): Screen {
   function run(): void {
     if (!state.playing) return;
     const i = state.i; paint();
-    ctx.audio.narrate(`nube_${String(i + 1).padStart(2, "0")}`, texts()[i] ?? "", sh.speech(), () => {
+    ctx.audio.narrate(`nube_${String(i + 1).padStart(2, "0")}`, texts()[i] ?? "", { ...sh.speech(), soft: true }, () => {
       timer = setTimeout(() => {
         if (!state.playing) return;
         state = advanceLesson(state, 12);

@@ -58,7 +58,7 @@ export function createSemillaScreen(ctx: ScreenContext): Screen {
   function run(): void {
     if (!state.playing) return;
     const i = state.i, t0 = Date.now(); paint();
-    ctx.audio.narrate(`semilla_0${i + 1}`, sh.m.lessons.semilla[i]?.[1] ?? "", sh.speech(), () => {
+    ctx.audio.narrate(`semilla_0${i + 1}`, sh.m.lessons.semilla[i]?.[1] ?? "", { ...sh.speech(), soft: true }, () => {
       timer = setTimeout(() => {
         if (!state.playing) return;
         state = advanceLesson(state, STEPS);

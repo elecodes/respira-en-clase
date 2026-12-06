@@ -8,7 +8,11 @@ export const BREATH_CLIPS: readonly string[] = [
 export const clipUrl = (lang: Lang, clip: string): string => `audio/${lang}/breath/${clip}.mp3`;
 
 /** `rate`: velocidad de la voz del dispositivo. `appRate`: velocidad de la voz de la app (los archivos de audio; 1 = normal). */
-export interface SpeechOptions { lang: Lang; rate: number; appRate?: number; voiceName: string }
+export interface SpeechOptions {
+  lang: Lang; rate: number; appRate?: number; voiceName: string;
+  /** Relajaciones guiadas: suaviza la voz de los archivos (graves cálidos, sibilantes apagadas, compresión suave, un poco de eco y entrada/salida con fundido). */
+  soft?: boolean;
+}
 
 export interface Audio {
   /** Debe llamarse desde un gesto del usuario (el navegador bloquea el audio antes). */
@@ -73,6 +77,33 @@ export function createAudio(): Audio {
       fileBuf.set(url, p); p.catch(() => fileBuf.delete(url));
     }
     return p;
+  };
+  /** Respuesta al impulso de una sala pequeña y cálida: ruido que se apaga rápido (sin archivos ni coste). */
+  let room: AudioBuffer | null = null;
+  const roomIr = (c: AudioContext): AudioBuffer => {
+    if (room) return room;
+    const len = Math.floor(c.sampleRate * 0.7), b = c.createBuffer(2, len, c.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = b.getChannelData(ch);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2);
+    }
+    room = b; return b;
+  };
+  /** Cadena «voz suave»: devuelve el nodo de entrada; la salida va al destino. */
+  const softChain = (c: AudioContext, dur: number): AudioNode => {
+    const input = c.createGain(), low = c.createBiquadFilter(), high = c.createBiquadFilter(), comp = c.createDynamicsCompressor(), out = c.createGain();
+    low.type = "lowshelf"; low.frequency.value = 220; low.gain.value = 3;
+    high.type = "highshelf"; high.frequency.value = 5500; high.gain.value = -5;
+    comp.threshold.value = -24; comp.knee.value = 24; comp.ratio.value = 2.5; comp.attack.value = 0.02; comp.release.value = 0.3;
+    input.connect(low); low.connect(high); high.connect(comp); comp.connect(out);
+    const conv = c.createConvolver(), wet = c.createGain();
+    conv.buffer = roomIr(c); wet.gain.value = 0.14;
+    comp.connect(conv); conv.connect(wet); wet.connect(out);
+    const n = c.currentTime;
+    out.gain.setValueAtTime(0, n); out.gain.linearRampToValueAtTime(1, n + 0.12);
+    out.gain.setValueAtTime(1, n + Math.max(0.2, dur - 0.25)); out.gain.linearRampToValueAtTime(0, n + dur);
+    out.connect(c.destination);
+    return input;
   };
   const narrStop = (): void => {
     narr.token++;
@@ -154,7 +185,10 @@ export function createAudio(): Audio {
         if (tk !== narr.token) return;
         if (c.state === "suspended") void c.resume();
         const src = c.createBufferSource();
-        src.buffer = buf; src.playbackRate.value = o.appRate ?? 1; src.connect(c.destination); src.onended = fin; src.start(0); narr.src = src;
+        const rate = (o.appRate ?? 1) * (o.soft ? 0.97 : 1);
+        src.buffer = buf; src.playbackRate.value = rate;
+        // Con la cola del eco el audio dura un poco más: el final del fundido se cuenta sobre la voz.
+        src.connect(o.soft ? softChain(c, buf.duration / rate) : c.destination); src.onended = fin; src.start(0); narr.src = src;
       }).catch(() => { if (tk === narr.token) viaDevice(); });
     },
     stopNarration: narrStop,
