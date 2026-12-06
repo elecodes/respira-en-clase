@@ -14,7 +14,7 @@ export function createNubeScreen(ctx: ScreenContext): Screen {
   const svgEl = parseSvg(TUE_SVG);
   sceneBox.append(svgEl);
   const sit = svgEl.querySelector<SVGImageElement>("#tSit")!;
-  const bg = svgEl.querySelector<SVGImageElement>("#tBg")!;
+  const sky = svgEl.querySelector<SVGImageElement>("#tSky")!, grass = svgEl.querySelector<SVGImageElement>("#tGrass")!, view = svgEl.querySelector<SVGImageElement>("#tView")!;
   const cloud = svgEl.querySelector<SVGGElement>("#tCloud")!, cloudKid = svgEl.querySelector<SVGImageElement>("#tCloudKid")!;
   const dots = el("div", { class: "dots" });
   for (let i = 0; i < 12; i++) dots.append(el("span", { class: "dot" }));
@@ -23,15 +23,17 @@ export function createNubeScreen(ctx: ScreenContext): Screen {
   const sh = createShell(ctx, [sceneBox, dots, said, el("div", { class: "actions" }, btn)]);
 
   const texts = () => sh.m.lessons.nube;
-  /** Habitación (pasos 1, 10–12) → paisaje imaginado con la nube sola (2–4) → nube con el niño (5–8) → vuelta a la habitación. */
+  /** El paisaje se va construyendo con lo que imagina: habitación → césped y cielo despejado (2–4) → cielo con nubes mientras flota (5–6) → paisaje completo con arcoíris (7–9) → habitación; al despertar, sentado. */
   function frame(i: number): void {
     const [x, y, s] = NUBE_FRAMES[i]!;
-    sit.style.opacity = i >= 10 ? "1" : "0"; // al despertar, el niño se sienta en la esterilla
-    const imagining = i >= 1 && i <= 7;
-    bg.style.opacity = imagining ? "1" : "0";
+    const on = (a: number, b: number): string => (i >= a && i <= b ? "1" : "0");
+    sit.style.opacity = on(10, 11);
+    grass.style.opacity = on(1, 3);
+    sky.style.opacity = on(4, 5);
+    view.style.opacity = on(6, 8);
     cloud.style.transform = `translate(${x}px,${y}px) scale(${s})`;
-    cloud.style.opacity = i >= 3 && i <= 7 ? "1" : "0";
-    cloudKid.style.opacity = i >= 4 && i <= 7 ? "1" : "0";
+    cloud.style.opacity = on(3, 8);
+    cloudKid.style.opacity = on(4, 7);
   }
   function paint(): void {
     const L = sh.m.days;
