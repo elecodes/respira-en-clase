@@ -22,14 +22,14 @@ La regla de `domain/` se hace cumplir con ESLint (`no-restricted-imports`).
 3. Crear su escena/guion en `ui/` siguiendo el contrato de actividad.
 4. Test unitario de su lógica y una prueba E2E de que se abre.
 
-## Plan de migración (el prototipo sigue funcionando en `legacy/`)
+## Estado de la migración (el prototipo sigue en `legacy/` solo como referencia)
 1. ✅ Andamiaje, ADRs, CI, planificador y almacenamiento con tests.
 2. ✅ Textos y catálogo: `TX`/`DT` del prototipo en `data/i18n/{es,en}.ts`.
    Añadir un idioma: copiar `es.ts`, traducir y registrarlo en `data/i18n/index.ts` (el test dirá qué falta).
 3. ✅ Dominio de respiraciones: `domain/breathing.ts` (tiempos, `phaseAt`, `level`, `TIMED`) con tests.
 4. UI: ✅ planificador visual (`ui/planner.ts`). Lunes–Viernes ✅ migrados. PWA/offline ✅ (ADR-0007) y cabeceras ✅ (`public/_headers`). Accesibilidad ✅ (`docs/ACCESSIBILITY.md`). Seguridad ✅ auditada (`SECURITY.md`). Créditos visibles en la app ✅. Pendiente: confirmar licencias (`docs/LICENSES.md`) y borrar `legacy/` cuando quieras.
-5. Infra: audio y voz con manifiesto (grabaciones propias o ElevenLabs).
-6. PWA: manifest, service worker, modo sin conexión.
+5. Infra: ✅ audio y voz con manifiesto (grabaciones propias y Amazon Polly).
+6. ✅ PWA: manifest, service worker, modo sin conexión.
 7. Retirar `legacy/`.
 
 ## Contrato de una respiración

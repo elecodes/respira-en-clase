@@ -1,6 +1,13 @@
 # Changelog
 Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versionado semántico.
 
+## Sin publicar (6 dic, rama mejora-ui)
+- La nube: ilustraciones nuevas y paisaje que se construye a medida que el niño imagina (habitación → césped → cielo con nubes → paisaje con arcoíris → habitación; al final, sentado).
+- De semilla a árbol: fondo, semilla, brote, arbolito, árbol y regadera nuevos, a juego con La nube.
+- Voz suave opcional en La nube y De semilla a árbol (Web Audio, sin coste).
+- La niña y el niño 2 aparecen en De semilla a árbol y en Yogui dice (árbol, niño, perro, gato, estrella y guerrero), también en la cuadrícula.
+- README actualizado.
+
 ## Sin publicar (5 dic)
 - Las «notas para revisar» solo se ven en desarrollo (`npm run dev`) o con `VITE_REVIEW_NOTES=1`; en las compilaciones publicadas no aparecen. En desarrollo van en un desplegable.
 - La explicación de la voz pasa a un desplegable «¿Cómo funciona la voz?».
