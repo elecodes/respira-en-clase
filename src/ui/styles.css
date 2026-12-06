@@ -69,8 +69,8 @@ textarea { width:100%; box-sizing:border-box; font:inherit; color:var(--ink); ba
 .modes button { border:0; background:transparent; color:var(--muted); font:700 .9rem system-ui, sans-serif; padding:8px 14px; cursor:pointer; min-height:40px; }
 .modes button[aria-pressed="true"] { background:var(--accent); color:var(--accent-ink); }
 .fkid { width:150px; height:150px; margin-inline:auto; } .fkid svg { width:100%; height:100%; display:block; background:var(--sky); border-radius:50%; }
-.tree.wind #sCrown { transform-box:view-box; transform-origin:129.8px 132.9px; animation: sway 2.6s ease-in-out infinite; }
-.tree.shake #sCrown { transform-box:view-box; transform-origin:129.8px 132.9px; animation: sway 1.1s ease-in-out infinite; }
+.tree.wind #sCrown { transform-box:view-box; transform-origin:112px 108px; animation: sway 2.6s ease-in-out infinite; }
+.tree.shake #sCrown { transform-box:view-box; transform-origin:112px 108px; animation: sway 1.1s ease-in-out infinite; }
 @keyframes sway { 0%,100% { transform:rotate(-3.4deg); } 50% { transform:rotate(3.4deg); } }
 #sCrownFull, #sCrownThin { transition:opacity .5s ease; }
 .lf { opacity:0; transform:translate(var(--sx),var(--sy)) rotate(var(--a0)); }
@@ -83,7 +83,7 @@ textarea { width:100%; box-sizing:border-box; font:inherit; color:var(--ink); ba
   100% { transform:translate(var(--ex),var(--ey)) rotate(var(--a1)) scale(1.2,.85); }
 }
 .dr { opacity:0; } .rain .dr { animation: drop 1.6s ease-in infinite; } .rain .d2 { animation-delay:.5s; } .rain .d3 { animation-delay:1s; }
-@keyframes drop { 0% { opacity:0; transform:translateY(-10px); } 20% { opacity:1; } 100% { opacity:0; transform:translateY(46px); } }
+@keyframes drop { 0% { opacity:0; transform:translateY(-10px); } 20% { opacity:1; } 100% { opacity:0; transform:translateY(30px); } }
 .pop { opacity:0; transform:translateY(6px); transition:opacity .5s ease, transform .5s ease; } .pop.in { opacity:1; transform:none; }
 .kimg { transform-box:fill-box; transform-origin:50% 100%; animation: kbreath 4.5s ease-in-out infinite; }
 @keyframes kbreath { 0%,100% { transform:scale(1); } 50% { transform:scale(1.03); } }
