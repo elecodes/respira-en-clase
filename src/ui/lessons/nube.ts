@@ -1,7 +1,7 @@
 import { NUBE_FRAMES, NUBE_PAUSE_SECS } from "../../data/lessons";
 import { advanceLesson, dotState, newLesson, toggleLesson, type LessonState } from "../../domain/lesson";
 import type { Screen, ScreenContext } from "../activities";
-import { el, kidMarkup, parseSvg } from "../dom";
+import { el, parseSvg } from "../dom";
 import { TUE_SVG } from "../scene-svg";
 import { createShell } from "./shell";
 
@@ -11,10 +11,10 @@ export function createNubeScreen(ctx: ScreenContext): Screen {
   let timer: ReturnType<typeof setTimeout> | 0 = 0;
 
   const sceneBox = el("div", { class: "scene", role: "img" });
-  const svgEl = parseSvg(TUE_SVG.replace("%%KID%%", kidMarkup("rest")));
+  const svgEl = parseSvg(TUE_SVG);
   sceneBox.append(svgEl);
   const bg = svgEl.querySelector<SVGImageElement>("#tBg")!;
-  const cloud = svgEl.querySelector<SVGGElement>("#tCloud")!, kid = svgEl.querySelector<SVGGElement>("#tKid")!;
+  const cloud = svgEl.querySelector<SVGGElement>("#tCloud")!, cloudKid = svgEl.querySelector<SVGImageElement>("#tCloudKid")!;
   const dots = el("div", { class: "dots" });
   for (let i = 0; i < 12; i++) dots.append(el("span", { class: "dot" }));
   const said = el("p", { class: "said", "aria-live": "polite" });
@@ -22,14 +22,14 @@ export function createNubeScreen(ctx: ScreenContext): Screen {
   const sh = createShell(ctx, [sceneBox, dots, said, el("div", { class: "actions" }, btn)]);
 
   const texts = () => sh.m.lessons.nube;
+  /** Habitación (pasos 1, 10–12) → paisaje imaginado con la nube sola (2–4) → nube con el niño (5–8) → vuelta a la habitación. */
   function frame(i: number): void {
-    const [x, y, s, op, on] = NUBE_FRAMES[i]!;
-    cloud.style.transform = `translate(${x}px,${y}px) scale(${s})`; cloud.style.opacity = String(op);
-    // El paisaje es lo que el niño imagina: aparece con los ojos cerrados (pasos 2–11) y se va al abrirlos.
-    bg.style.opacity = i >= 1 && i <= 10 ? "1" : "0";
-    const k = on ? 0.64 : 0.9;
-    const kx = on ? x - 50 * k : 55, ky = on ? y - 30 * s - 96 * k : 178 - 96 * k;
-    kid.style.transform = `translate(${kx}px,${ky}px) scale(${k})`;
+    const [x, y, s] = NUBE_FRAMES[i]!;
+    const imagining = i >= 1 && i <= 7;
+    bg.style.opacity = imagining ? "1" : "0";
+    cloud.style.transform = `translate(${x}px,${y}px) scale(${s})`;
+    cloud.style.opacity = i >= 3 && i <= 7 ? "1" : "0";
+    cloudKid.style.opacity = i >= 4 && i <= 7 ? "1" : "0";
   }
   function paint(): void {
     const L = sh.m.days;
