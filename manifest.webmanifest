@@ -1,0 +1,18 @@
+{
+  "name": "Respira en clase",
+  "short_name": "Respira",
+  "description": "Respiraciones guiadas, relajación y mindfulness para niños en el aula (ES/EN).",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f1f6f4",
+  "theme_color": "#1f7a6d",
+  "categories": ["education", "kids", "health"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
