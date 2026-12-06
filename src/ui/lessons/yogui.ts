@@ -19,7 +19,7 @@ export function createYoguiScreen(ctx: ScreenContext): Screen {
   const labels: HTMLElement[] = [];
   // En la cuadrícula, las posturas con varios dibujos muestran uno distinto cada una (la niña en «niño», el niño 2 en «árbol»);
   // al tocarlas, la ficha enseña ese mismo dibujo y la miniatura pasa al siguiente.
-  const thumbPick: number[] = YOGUI_POSES.map((p) => (p === "tree" ? 2 : p === "child" ? 1 : 0));
+  const thumbPick: number[] = YOGUI_POSES.map((p) => (p === "tree" ? 2 : YOGUI_VARIANTS[p] ? 1 : 0));
   const thumbName = (i: number): string => { const alt = YOGUI_VARIANTS[YOGUI_POSES[i]!]; return alt ? alt[thumbPick[i]! % alt.length]! : YOGUI_POSES[i]!; };
   YOGUI_POSES.forEach((p, i) => {
     const b = el("button", { class: "pose", type: "button" }), lab = el("span"); labels.push(lab);

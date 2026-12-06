@@ -24,5 +24,7 @@ export type YoguiPose = (typeof YOGUI_POSES)[number];
 export const YOGUI_VARIANTS: Partial<Record<YoguiPose, readonly string[]>> = {
   tree: ["tree", "treegirl", "treeboy2", "treeboy2_l"],
   child: ["child", "childgirl"],
+  dog: ["dog", "doggirl"],
+  cat: ["cat", "catboy2"],
 };
 export const YOGUI_COLORS: readonly string[] = ["#2D7DB3", "#E39B1E", "#59B36F", "#E8647C", "#8E6FD1", "#D5533B", "#3FA7D6", "#C9771A", "#4A5BC7", "#E8647C", "#1F7A74", "#8E6FD1"];
