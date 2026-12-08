@@ -81,7 +81,7 @@ function refresh(): void {
   logo.alt = lang === "es" ? "Logotipo: tres niños sentados que representan pensamientos, palabras y acciones amables" : "Logo: three seated children for kind thoughts, kind speech and kind actions";
   if (feedback) {
     surveyTitle.textContent = lang === "es" ? "¿Nos ayudas a mejorarla?" : "Will you help us improve it?";
-    surveyText.textContent = lang === "es" ? "Responde un cuestionario de unos 3 minutos. Tus respuestas deciden qué arreglamos primero y qué actividades llegan después." : "Answer a short survey (about 3 minutes). Your answers decide what we fix first and which activities come next.";
+    surveyText.textContent = lang === "es" ? "Cuestionario de unos 3 minutos: tus respuestas deciden qué arreglamos primero." : "A 3-minute survey: your answers decide what we fix first.";
     feedback.textContent = lang === "es" ? "Responder el cuestionario" : "Answer the survey";
   }
   creditsSummary.textContent = lang === "es" ? "Créditos y licencias" : "Credits and licences";
