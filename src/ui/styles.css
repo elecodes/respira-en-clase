@@ -353,7 +353,7 @@ details.docnote[open] > *:not(summary), details.voice-help[open] > *:not(summary
 .card.locked > .pbtn:first-child { align-self:flex-start; text-align:left; }
 
 /* Cuestionario de comentarios: tarjeta destacada de la versión de prueba */
-.survey { display:flex; gap:18px; align-items:center; margin:4px 0 14px; padding:20px 22px; border-radius:var(--card-r, 28px); background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--surface)), color-mix(in srgb, var(--accent) 6%, var(--surface))); border:2px solid color-mix(in srgb, var(--accent) 55%, transparent); }
+.survey { display:flex; gap:18px; align-items:center; margin:22px 0 14px; padding:20px 22px; border-radius:var(--card-r, 28px); background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--surface)), color-mix(in srgb, var(--accent) 6%, var(--surface))); border:2px solid color-mix(in srgb, var(--accent) 55%, transparent); }
 .survey-ico { flex:none; width:60px; height:60px; border-radius:50%; background:var(--surface); display:grid; place-items:center; font-size:1.9rem; box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
 .survey-body { display:flex; flex-direction:column; gap:8px; align-items:flex-start; min-width:0; }
 .survey h2 { margin:0; font-size:1.4rem; line-height:1.2; }

@@ -34,12 +34,11 @@ const body = el("div", { class: "body" });
 const creditsSummary = el("summary", {}), creditsText = el("p", { class: "note" });
 const credits = el("details", { class: "credits" }, creditsSummary, creditsText);
 const logo = el("img", { class: "logo-banner", src: "img/logo.webp", width: "902", height: "455", alt: "" });
-/** Cuestionario de comentarios (edición de prueba): una tarjeta bien visible, arriba en la pantalla de inicio y debajo en las actividades. */
+/** Cuestionario de comentarios (edición de prueba): una tarjeta bien visible al final de todas las pantallas. */
 const surveyTitle = el("h2", {}), surveyText = el("p", {});
 const feedback = FEEDBACK_URL ? el("a", { class: "pbtn primary feedback", href: FEEDBACK_URL, target: "_blank", rel: "noopener noreferrer" }) : null;
 const survey = feedback ? el("aside", { class: "survey" }, el("span", { class: "survey-ico", "aria-hidden": "true" }, "📝"), el("div", { class: "survey-body" }, surveyTitle, surveyText, feedback)) : null;
-root.replaceChildren(head, logo, ...(survey ? [survey] : []), body, credits);
-function placeSurvey(): void { if (survey) (screen ? credits : body).before(survey); }
+root.replaceChildren(head, logo, body, ...(survey ? [survey] : []), credits);
 
 function setPlan(next: WeekPlan): void { plan = next; store.setItem("respira-plan", JSON.stringify(plan)); showPlan(); }
 
@@ -54,7 +53,7 @@ function closeScreen(): void { screen?.destroy(); screen = null; }
 function open(a: Activity): void {
   closeScreen();
   const s = openActivity(a, { m: messages(lang), lang, audio, store, onBack: () => { closeScreen(); showPlan(); focusHeading(); window.scrollTo(0, 0); } });
-  if (s) { screen = s; body.replaceChildren(s.el); placeSurvey(); focusHeading(); } else showPlan();
+  if (s) { screen = s; body.replaceChildren(s.el); focusHeading(); } else showPlan();
   window.scrollTo(0, 0);
 }
 
@@ -67,7 +66,6 @@ function showPlan(): void {
   renderPlanner(planCard, { plan, m, locale: lang === "es" ? "es-ES" : "en-GB", now: new Date(), onChange: setPlan, onOpen: open,
     ...(EDITION === "trial" ? { isLocked: (id: string) => !isUnlocked(id, EDITION, FREE_IDS), suggestion: suggestedWeek(EDITION), buyUrl: BUY_URL } : {}) });
   if (body.firstElementChild !== planView) body.replaceChildren(planView);
-  placeSurvey();
 }
 
 function refresh(): void {
