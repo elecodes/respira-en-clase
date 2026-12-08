@@ -353,7 +353,7 @@ details.docnote[open] > *:not(summary), details.voice-help[open] > *:not(summary
 .card.locked > .pbtn:first-child { align-self:flex-start; text-align:left; }
 
 /* Cuestionario de comentarios: tarjeta destacada de la versión de prueba */
-.survey { --survey-bg:#1f5a50; --survey-fg:#fff8e8; position:relative; overflow:hidden; display:flex; gap:20px; align-items:center; margin:26px 0 14px; padding:26px 26px; border-radius:var(--card-r, 28px); background:radial-gradient(120% 140% at 100% 0%, #2f8a79 0%, var(--survey-bg) 60%); color:var(--survey-fg); box-shadow:0 18px 32px -22px rgba(16,50,44,.8), 0 2px 6px -2px rgba(16,50,44,.3); }
+.survey { max-width:560px; margin-left:auto; margin-right:auto; --survey-bg:#1f5a50; --survey-fg:#fff8e8; position:relative; overflow:hidden; display:flex; gap:20px; align-items:center; margin-top:26px; margin-bottom:14px; padding:24px 26px; border-radius:var(--card-r, 28px); background:radial-gradient(120% 140% at 100% 0%, #2f8a79 0%, var(--survey-bg) 60%); color:var(--survey-fg); box-shadow:0 18px 32px -22px rgba(16,50,44,.8), 0 2px 6px -2px rgba(16,50,44,.3); }
 .survey::before, .survey::after { content:""; position:absolute; border-radius:50%; pointer-events:none; }
 .survey::before { width:170px; height:170px; right:-50px; bottom:-80px; background:rgba(255,248,232,.09); }
 .survey::after { width:70px; height:70px; right:70px; top:-34px; background:rgba(242,190,92,.22); }
