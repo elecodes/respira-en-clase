@@ -10,7 +10,7 @@ import { BUY_URL, EDITION, FEEDBACK_URL } from "../infra/edition";
 import { registerServiceWorker } from "../infra/pwa";
 import { parsePlan, safeStore } from "../infra/storage";
 import { openActivity, type Screen } from "../ui/activities";
-import { el } from "../ui/dom";
+import { el, svg } from "../ui/dom";
 import { renderPlanner } from "../ui/planner";
 
 const store = safeStore();
@@ -35,9 +35,17 @@ const creditsSummary = el("summary", {}), creditsText = el("p", { class: "note" 
 const credits = el("details", { class: "credits" }, creditsSummary, creditsText);
 const logo = el("img", { class: "logo-banner", src: "img/logo.webp", width: "902", height: "455", alt: "" });
 /** Cuestionario de comentarios (edición de prueba): una tarjeta bien visible al final de todas las pantallas. */
+/** Globo de diálogo con una hojita: «cuéntanos». Dibujado con formas simples, sin emoji. */
+function surveyIcon(): SVGSVGElement {
+  const s = svg("svg", { viewBox: "0 0 64 64", width: 64, height: 64 });
+  svg("path", { d: "M12 10h40a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H34L20 58V48h-8a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z", fill: "currentColor" }, s);
+  svg("path", { d: "M32 40V26", stroke: "var(--survey-bg)", "stroke-width": 3, "stroke-linecap": "round", fill: "none" }, s);
+  svg("path", { d: "M32 31c-7 0-10-4-10-9 6 0 10 3 10 9zM32 28c0-5 3-8 9-8 0 5-3 8-9 8z", fill: "var(--survey-bg)" }, s);
+  return s;
+}
 const surveyTitle = el("h2", {}), surveyText = el("p", {});
 const feedback = FEEDBACK_URL ? el("a", { class: "pbtn primary feedback", href: FEEDBACK_URL, target: "_blank", rel: "noopener noreferrer" }) : null;
-const survey = feedback ? el("aside", { class: "survey" }, el("span", { class: "survey-ico", "aria-hidden": "true" }, "📝"), el("div", { class: "survey-body" }, surveyTitle, surveyText, feedback)) : null;
+const survey = feedback ? el("aside", { class: "survey" }, el("span", { class: "survey-ico", "aria-hidden": "true" }, surveyIcon()), el("div", { class: "survey-body" }, surveyTitle, surveyText, feedback)) : null;
 root.replaceChildren(head, logo, body, ...(survey ? [survey] : []), credits);
 
 function setPlan(next: WeekPlan): void { plan = next; store.setItem("respira-plan", JSON.stringify(plan)); showPlan(); }
