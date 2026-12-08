@@ -40,6 +40,10 @@ export function createSemillaScreen(ctx: ScreenContext): Screen {
       shownPose = key;
       const g = svg("g", { transform: "translate(-6 99) scale(0.8)" }); g.append(kidImage(pose));
       holder.replaceChildren(g);
+      if (swapTimer) clearInterval(swapTimer);
+      swapTimer = 0;
+      const other = SEMILLA_SWAP[pose];
+      if (other) { let side = false; swapTimer = setInterval(() => { side = !side; g.replaceChildren(kidImage(side ? other : pose)); }, SEMILLA_SWAP_MS); }
       holder.setAttribute("class", "pop"); void holder.getBoundingClientRect(); holder.setAttribute("class", "pop in");
     }
   }
