@@ -306,7 +306,7 @@ details.voice-help > summary:focus-visible { outline:3px solid var(--sun, #f0b24
 details.docnote > summary::marker, details.voice-help > summary::marker { color:var(--accent); }
 .card > details.docnote { margin-top:14px; }
 
-.feedback-row { text-align:center; margin:18px 0 6px; }
+
 .pbtn.feedback { display:inline-block; text-decoration:none; }
 
 /* Lectura v4: textos de las tarjetas más grandes, con medida cómoda y márgenes (pedido de Ele, 6 dic) */
@@ -351,3 +351,12 @@ details.docnote[open] > *:not(summary), details.voice-help[open] > *:not(summary
 .card.locked li::before { content:"✓"; position:absolute; left:16px; top:50%; transform:translateY(-50%); width:22px; height:22px; border-radius:50%; background:var(--accent); color:var(--surface); font-size:.8rem; font-weight:800; display:grid; place-items:center; }
 .card.locked .actions p.note { font-weight:600; color:var(--muted); background:color-mix(in srgb, var(--bg) 70%, var(--surface)); border-radius:999px; padding:10px 20px; margin:0; font-size:1rem; }
 .card.locked > .pbtn:first-child { align-self:flex-start; text-align:left; }
+
+/* Cuestionario de comentarios: tarjeta destacada de la versión de prueba */
+.survey { display:flex; gap:18px; align-items:center; margin:4px 0 14px; padding:20px 22px; border-radius:var(--card-r, 28px); background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--surface)), color-mix(in srgb, var(--accent) 6%, var(--surface))); border:2px solid color-mix(in srgb, var(--accent) 55%, transparent); }
+.survey-ico { flex:none; width:60px; height:60px; border-radius:50%; background:var(--surface); display:grid; place-items:center; font-size:1.9rem; box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+.survey-body { display:flex; flex-direction:column; gap:8px; align-items:flex-start; min-width:0; }
+.survey h2 { margin:0; font-size:1.4rem; line-height:1.2; }
+.survey p { margin:0; font-size:1.0625rem; line-height:1.55; color:color-mix(in srgb, var(--ink) 85%, var(--surface)); text-wrap:pretty; }
+.survey .pbtn { margin-top:4px; min-height:48px; padding:10px 26px; font-size:1.05rem; border-radius:999px; text-decoration:none; }
+@media (max-width:480px) { .survey { flex-direction:column; text-align:center; } .survey-body { align-items:center; } }
