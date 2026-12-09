@@ -59,6 +59,7 @@ La app no tiene interruptor propio: copia el modo del sistema o del navegador. S
 - **Solo en Chrome, sin cambiar el sistema:** F12 → menú ⋮ → «More tools» → «Rendering» → «Emulate CSS media feature prefers-color-scheme» → `light`.
 
 ## Publicación y pruebas
+- **Versión de prueba en línea:** https://respira.elecodes.online/app/ (landing: https://respira.elecodes.online/). Se publica sola al hacer `push` a `main`; detalles en `docs/DEPLOY.md`.
 - La app es 100 % estática: se aloja en cualquier hosting con HTTPS (Cloudflare Pages, Netlify, GitHub Pages…). Ver `docs/DEPLOY.md`.
 - Para la primera semana de prueba con docentes: `docs/PRIMERA-SEMANA-PRUEBA.md`.
 - CI en GitHub Actions: lint, tipos, tests, `npm audit` y E2E en cada cambio.

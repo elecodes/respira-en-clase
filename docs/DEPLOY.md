@@ -17,8 +17,16 @@ CSP estricta, `nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy` si
 ## Landing + prueba en un solo sitio
 `npm run site` monta `site/` (landing en `/`, edición de prueba en `/app/`, cabeceras en `site/_headers`: la CSP estricta solo para `/app/*`). Se sube la carpeta entera. Los botones de la landing usan la ruta relativa `app/` (en inglés `../app/`), así que no hay que configurar ninguna URL.
 
-<!-- despliegue Cloudflare: 2026-12-09T09:40:57Z -->
-<!-- reconectado: 2026-12-09T09:48:27Z -->
-<!-- push tras reconexion: 2026-12-09T09:54:36Z -->
-<!-- build desde main: 2026-12-09T10:37:36Z -->
-<!-- produccion en main: 2026-12-09T10:51:52Z -->
+
+## Publicación actual (Cloudflare Workers)
+
+- Dirección: **https://respira.elecodes.online/** (landing) y **https://respira.elecodes.online/app/** (versión de prueba). Alternativa: `respira-en-clase.gelenmp.workers.dev`.
+- Cada `push` a `main` compila y publica solo.
+- Ajustes del proyecto en Cloudflare (Settings → Builds):
+  - Production branch: `main`
+  - Build command: `rm -rf .wrangler dist && npm ci && npm run site`
+  - Deploy command: `npx wrangler deploy --assets ./site --name respira-en-clase --compatibility-date 2026-12-01`
+  - Variable: `NODE_VERSION` = `22`
+- `https://respira.elecodes.online/version.txt` dice qué commit está en línea.
+- La edición completa **no** se publica aquí. Pendiente: servirla detrás de Cloudflare Access para revisarla en privado.
+- Si una publicación vieja deja la app en «Cargando…», se arregla sola a los 5 s (`public/heal.js`); la raíz lleva un `sw.js` que limpia service workers antiguos.
