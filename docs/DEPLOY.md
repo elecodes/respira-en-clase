@@ -19,3 +19,4 @@ CSP estricta, `nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy` si
 
 <!-- despliegue Cloudflare: 2026-12-09T09:40:57Z -->
 <!-- reconectado: 2026-12-09T09:48:27Z -->
+<!-- push tras reconexion: 2026-12-09T09:54:36Z -->
