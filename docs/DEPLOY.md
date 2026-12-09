@@ -18,3 +18,4 @@ CSP estricta, `nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy` si
 `npm run site` monta `site/` (landing en `/`, edición de prueba en `/app/`, cabeceras en `site/_headers`: la CSP estricta solo para `/app/*`). Se sube la carpeta entera. Los botones de la landing usan la ruta relativa `app/` (en inglés `../app/`), así que no hay que configurar ninguna URL.
 
 <!-- despliegue Cloudflare: 2026-12-09T09:40:57Z -->
+<!-- reconectado: 2026-12-09T09:48:27Z -->
