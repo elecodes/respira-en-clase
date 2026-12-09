@@ -33,5 +33,8 @@ for ln in lines:
 # Quien abrió antes la app completa en la raíz de este mismo dominio conserva un service worker viejo (/sw.js) que bloquea /app/:
 # landing/sw.js lo sustituye por uno que se borra a sí mismo y vacía las cachés.
 with (site / "_headers").open("a", encoding="utf-8") as h: h.write("\n/sw.js\n  Cache-Control: no-cache\n")
+# version.txt: qué commit contiene esta publicación (se abre en /version.txt para saber qué versión está en línea)
+sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip() or "desconocido"
+(site / "version.txt").write_text(f"commit {sha}\n", encoding="utf-8")
 size = sum(f.stat().st_size for f in site.rglob("*") if f.is_file()) / 1e6
 print(f"Listo: {site} ({size:.0f} MB). Sube esa carpeta al hosting.")
