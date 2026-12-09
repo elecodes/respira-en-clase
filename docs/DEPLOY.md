@@ -21,3 +21,4 @@ CSP estricta, `nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy` si
 <!-- reconectado: 2026-12-09T09:48:27Z -->
 <!-- push tras reconexion: 2026-12-09T09:54:36Z -->
 <!-- build desde main: 2026-12-09T10:37:36Z -->
+<!-- produccion en main: 2026-12-09T10:51:52Z -->
