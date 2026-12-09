@@ -30,5 +30,8 @@ for ln in lines:
         out.append(ln)
 (site / "_headers").write_text("\n".join(out) + "\n", encoding="utf-8")
 (site / "app" / "_headers").unlink(missing_ok=True)
+# Quien abrió antes la app completa en la raíz de este mismo dominio conserva un service worker viejo (/sw.js) que bloquea /app/:
+# landing/sw.js lo sustituye por uno que se borra a sí mismo y vacía las cachés.
+with (site / "_headers").open("a", encoding="utf-8") as h: h.write("\n/sw.js\n  Cache-Control: no-cache\n")
 size = sum(f.stat().st_size for f in site.rglob("*") if f.is_file()) / 1e6
 print(f"Listo: {site} ({size:.0f} MB). Sube esa carpeta al hosting.")
